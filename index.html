@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三周年 · 1096天</title>
+<style>
+@font-face{font-family:"WenKai";src:url(__ASSET_0__) format("woff2");font-display:swap}
+@font-face{font-family:"SerifSC";src:url(__ASSET_1__) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant";src:url(__ASSET_2__) format("woff2");font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#fdf3e7; --bg2:#fff9f1; --ink:#5c4038; --muted:#b08d7d;
+ --gold:#d4838f; --gold-dim:rgba(212,131,143,.45); --gold-faint:rgba(212,131,143,.18);
+ --peach:#f6c6a8; --rose:#e8a7b4; --cream:#fffdf8;
+ --paper:#fffaf2; --paper-ink:#5c4038;
+ --kai:"WenKai","Kaiti SC","STKaiti",serif;
+ --serif:"SerifSC","Songti SC","Noto Serif SC",serif;
+ --latin:"Cormorant",Georgia,"Times New Roman",serif;
+}
+html{scroll-behavior:smooth}
+body{background:
+  radial-gradient(1000px 620px at 85% -5%,rgba(246,198,168,.55),transparent 62%),
+  radial-gradient(900px 820px at -12% 42%,rgba(232,167,180,.38),transparent 66%),
+  radial-gradient(850px 720px at 106% 78%,rgba(250,214,190,.5),transparent 66%),
+  radial-gradient(700px 600px at 18% 92%,rgba(232,167,180,.26),transparent 65%),
+  linear-gradient(180deg,#fff9f1,#fdf3e7 30%,#fdeee3 72%,#fdf6ec);
+ color:var(--ink);font-family:var(--serif);
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.03;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+section,main,footer{position:relative;z-index:2}
+::selection{background:rgba(232,167,180,.45)}
+
+/* 漂浮花瓣/爱心（克制） */
+.petals{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-4vh;color:rgba(232,140,160,.5);animation:fall linear infinite;will-change:transform,opacity}
+.petal.dot{border-radius:50%;background:rgba(246,190,160,.55);color:transparent}
+@keyframes fall{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
+ 8%{opacity:1}88%{opacity:.85}100%{transform:translate3d(var(--sway,4vw),108vh,0) rotate(300deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+
+/* ================= 首屏：杂志封面式 ================= */
+.hero{min-height:100svh;max-width:1100px;margin:0 auto;padding:2.6rem clamp(1.4rem,6vw,4rem) 3rem;
+ display:flex;flex-direction:column;position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+ padding-bottom:1.1rem;border-bottom:1px solid var(--gold-dim)}
+.hero-top .est{font-family:var(--latin);font-size:.95rem;letter-spacing:.34em;color:var(--gold);white-space:nowrap}
+.hero-top .vol{font-family:var(--latin);font-size:.95rem;letter-spacing:.34em;color:var(--muted);white-space:nowrap}
+.hero-mid{flex:1;display:flex;align-items:center;position:relative;padding:3rem 0}
+.hero-title{position:relative;z-index:2}
+.hero-title .en{font-family:var(--latin);font-size:clamp(1rem,3.4vw,1.35rem);letter-spacing:.58em;
+ color:var(--gold);margin-bottom:1.6rem}
+.hero-title h1{font-family:var(--kai);font-weight:400;line-height:1.12;
+ font-size:clamp(4.2rem,17vw,9.5rem);letter-spacing:.06em}
+.hero-title h1 .l2{display:block;margin-left:clamp(2.2rem,12vw,7rem)}
+.hero-title h1 em{font-style:normal;color:var(--gold)}
+.hero-title h1 .heart{font-size:.32em;color:var(--rose);vertical-align:.9em;margin-left:.18em;letter-spacing:0}
+.hero-sub{margin-top:2.4rem;display:flex;align-items:center;gap:1.2rem;color:var(--muted)}
+.hero-sub .rule{width:64px;height:1px;background:var(--gold);flex:none}
+.hero-sub p{font-size:clamp(.95rem,3vw,1.08rem);letter-spacing:.28em;line-height:2}
+.hero-vert{position:absolute;right:0;top:50%;transform:translateY(-50%);
+ writing-mode:vertical-rl;font-family:var(--kai);font-size:clamp(1.5rem,5vw,2.3rem);
+ letter-spacing:.55em;color:transparent;-webkit-text-stroke:1px rgba(212,131,143,.55)}
+.hero-vert small{display:block;font-family:var(--latin);-webkit-text-stroke:0;color:var(--gold);
+ font-size:.8rem;letter-spacing:.5em;margin-top:1.4rem}
+.hero-bottom{border-top:1px solid var(--gold-dim);padding-top:1.6rem}
+.counter{display:flex;align-items:flex-end;gap:clamp(1.1rem,5vw,2.6rem);flex-wrap:wrap}
+.counter .lead{font-size:.9rem;letter-spacing:.4em;color:var(--muted);padding-bottom:.55rem;line-height:2}
+.counter .unit{text-align:left}
+.counter .num{font-family:var(--latin);font-size:clamp(2.9rem,11vw,4.6rem);line-height:.95;
+ color:var(--ink);font-variant-numeric:tabular-nums}
+.counter .unit:first-of-type .num{color:var(--gold)}
+.counter .lab{margin-top:.45rem;font-size:.8rem;letter-spacing:.5em;color:var(--muted)}
+.scroll-hint{margin-top:2.2rem;display:flex;align-items:center;gap:1rem;color:var(--muted);
+ font-size:.85rem;letter-spacing:.45em}
+.scroll-hint::after{content:"";flex:1;height:1px;background:var(--gold-faint)}
+.scroll-hint .arr{animation:bob 2.6s ease-in-out infinite;color:var(--gold);letter-spacing:0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ================= 时间线：编辑式错落 ================= */
+main{max-width:1060px;margin:0 auto;padding:1rem clamp(1.4rem,6vw,4rem) 2rem}
+.year{position:relative;margin:7rem 0 4rem;min-height:9rem}
+.year-big{position:absolute;left:-.06em;top:50%;transform:translateY(-52%);
+ font-family:var(--kai);font-size:clamp(8rem,30vw,15rem);line-height:1;color:transparent;
+ -webkit-text-stroke:1px rgba(212,131,143,.38);pointer-events:none;user-select:none}
+.year-meta{position:relative;margin-left:clamp(5.5rem,26vw,13rem);padding-top:1.2rem;
+ display:flex;flex-direction:column;gap:.7rem}
+.year-en{font-family:var(--latin);letter-spacing:.55em;color:var(--gold);font-size:1rem}
+.year-cn{font-family:var(--kai);font-size:clamp(2rem,7vw,3rem);letter-spacing:.3em;line-height:1.2}
+.year-num{font-family:var(--latin);font-size:1.15rem;letter-spacing:.4em;color:var(--muted)}
+.year-meta::before{content:"";width:56px;height:1px;background:var(--gold)}
+.card{position:relative;margin-bottom:5.2rem}
+.w-lg{width:min(88%,760px)} .w-md{width:min(72%,600px)}
+.w-md2{width:min(66%,540px)} .w-sm{width:min(58%,460px)}
+.pos-l{margin-right:auto} .pos-r{margin-left:auto}
+.pos-l2{margin-left:clamp(0rem,8vw,5rem);margin-right:auto}
+.pos-r2{margin-left:auto;margin-right:clamp(0rem,6vw,4rem)}
+.card .ph{position:relative;padding:12px;border:1px solid rgba(232,167,180,.35);border-radius:20px;
+ background:var(--cream);box-shadow:0 26px 55px rgba(190,120,110,.20),0 6px 18px rgba(190,120,110,.12)}
+.card img{display:block;width:100%;height:auto;border-radius:13px}
+.date-big{position:absolute;right:-.18em;bottom:-.42em;z-index:3;font-family:var(--latin);
+ font-size:clamp(3.2rem,12vw,5.6rem);line-height:1;color:#d98a97;
+ text-shadow:0 3px 0 rgba(255,253,248,.9),0 10px 28px rgba(212,131,143,.35);font-variant-numeric:tabular-nums}
+.date-big span{color:var(--ink);opacity:.85}
+.pos-r .date-big,.pos-r2 .date-big{right:auto;left:-.18em}
+.card figcaption{display:flex;align-items:center;gap:1.1rem;margin-top:2.6rem}
+.card .no{font-family:var(--latin);font-style:italic;font-size:1.05rem;color:var(--gold);letter-spacing:.14em}
+.card .line{flex:1;height:1px;background:var(--gold-faint)}
+.card .dt{font-size:.92rem;letter-spacing:.3em;color:var(--muted);white-space:nowrap;text-align:right}
+.card .dt .place{display:block;margin-top:.45rem;font-family:var(--kai);font-size:1.02rem;
+ letter-spacing:.34em;color:var(--gold)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.3s ease,transform 1.3s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ================= 足迹地图 ================= */
+.footprints{max-width:1060px;margin:0 auto;padding:5rem clamp(1.4rem,6vw,4rem) 1rem}
+.map-wrap{position:relative;max-width:860px;margin:0 auto;padding:14px;border-radius:22px;
+ background:linear-gradient(165deg,rgba(255,253,248,.92),rgba(253,238,227,.92));
+ border:1px solid rgba(232,167,180,.4);box-shadow:0 26px 55px rgba(190,120,110,.18)}
+.map-wrap svg{display:block;width:100%;height:auto}
+.map-wrap .prov{fill:rgba(246,214,198,.5);stroke:rgba(190,130,120,.55);stroke-width:1;stroke-linejoin:round}
+.map-wrap .prov.visited{fill:rgba(240,180,190,.62);stroke:rgba(196,110,128,.75)}
+.marker{position:absolute;transform:translate(-50%,-88%);z-index:5;background:none;border:none;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;
+ -webkit-tap-highlight-color:transparent;font-family:var(--serif)}
+.marker .pin{color:#d96f86;font-size:clamp(17px,4.6vw,26px);line-height:1;
+ text-shadow:0 2px 0 rgba(255,253,248,.95),0 6px 14px rgba(212,111,134,.45);
+ animation:pulse 2.8s ease-in-out infinite}
+.marker-lab{background:rgba(255,253,248,.94);color:var(--ink);border:1px solid rgba(232,167,180,.55);
+ border-radius:999px;padding:2px 10px;font-size:.82rem;letter-spacing:.22em;white-space:nowrap;
+ box-shadow:0 6px 16px rgba(190,120,110,.18)}
+.marker-lab small{color:var(--gold);letter-spacing:.05em;margin-left:2px}
+.marker.active .pin{color:#c2506c}
+.marker.active .marker-lab{background:#fbe3e0;border-color:var(--gold)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.map-hint{text-align:center;margin-top:1.4rem;color:var(--muted);font-size:.88rem;letter-spacing:.4em;text-indent:.4em}
+.map-panel{max-width:860px;margin:1.6rem auto 0;max-height:0;overflow:hidden;opacity:0;
+ transition:max-height 1s ease,opacity .8s ease}
+.map-panel.show{max-height:1200px;opacity:1}
+.map-panel-in{background:rgba(255,253,248,.9);border:1px solid rgba(232,167,180,.4);border-radius:20px;
+ padding:1.6rem clamp(1rem,4vw,2rem);box-shadow:0 20px 45px rgba(190,120,110,.16)}
+.map-panel h3{font-family:var(--kai);font-weight:400;font-size:1.5rem;letter-spacing:.3em;text-align:center}
+.map-panel h3 small{display:block;margin-top:.5rem;font-family:var(--serif);color:var(--muted);
+ font-size:.85rem;letter-spacing:.4em}
+.map-thumbs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:1.4rem}
+.map-thumbs button{border:none;background:none;cursor:pointer;padding:0;text-align:center;
+ -webkit-tap-highlight-color:transparent;font-family:var(--serif)}
+.map-thumbs img{width:104px;height:104px;object-fit:cover;border-radius:14px;display:block;
+ border:3px solid var(--cream);box-shadow:0 10px 24px rgba(190,120,110,.22)}
+.map-thumbs span{display:block;margin-top:.45rem;font-size:.78rem;letter-spacing:.14em;color:var(--muted)}
+@media(max-width:640px){.map-thumbs img{width:84px;height:84px}}
+
+/* ================= 大图灯箱 ================= */
+.zoomable{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(43,26,24,.93);
+ display:none;align-items:center;justify-content:center;flex-direction:column;
+ padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+.lightbox.open{display:flex}
+.lb-img{max-width:min(96vw,1200px);max-height:78svh;width:auto;height:auto;object-fit:contain;
+ border-radius:14px;border:4px solid rgba(255,253,248,.92);
+ box-shadow:0 30px 80px rgba(0,0,0,.5);touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.lb-cap{margin-top:1.1rem;text-align:center;color:#f7e8dd;letter-spacing:.3em;text-indent:.3em;
+ font-size:1rem;line-height:1.9}
+.lb-cap small{display:block;color:#e8a7b4;font-family:var(--kai);font-size:1.05rem;letter-spacing:.36em}
+.lb-count{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:20px;color:#e8c9bd;
+ font-family:var(--latin);letter-spacing:.3em;font-size:.95rem}
+.lb-btn{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;cursor:pointer;
+ border:1px solid rgba(232,167,180,.55);background:rgba(255,250,242,.14);color:#fff3e8;
+ font-size:1.3rem;display:flex;align-items:center;justify-content:center;
+ -webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px)}
+.lb-close{top:calc(env(safe-area-inset-top) + 12px);right:16px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+@media(max-width:640px){.lb-prev{left:6px}.lb-next{right:6px}.lb-img{max-height:74svh}}
+
+/* ================= 信 ================= */
+.finale{max-width:1060px;margin:0 auto;padding:5rem clamp(1.4rem,6vw,4rem) 7rem}
+.finale-head{display:flex;align-items:baseline;gap:1.6rem;flex-wrap:wrap;margin-bottom:3.4rem}
+.finale-head .en{font-family:var(--latin);letter-spacing:.5em;color:var(--gold);font-size:1rem}
+.finale-head h2{font-family:var(--kai);font-weight:400;font-size:clamp(2.1rem,8vw,3.2rem);letter-spacing:.18em}
+.finale-head .rule{flex:1;height:1px;background:var(--gold-dim);min-width:60px;align-self:center}
+.envelope{width:min(92vw,470px);aspect-ratio:8/5;margin:0 auto;position:relative;cursor:pointer;
+ background:linear-gradient(160deg,#fbe3e0,#f6cdd2);border:1px solid rgba(212,131,143,.4);border-radius:18px;
+ box-shadow:0 30px 65px rgba(190,120,110,.25);-webkit-tap-highlight-color:transparent}
+.envelope::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,253,248,.75);border-radius:12px;
+ background:linear-gradient(to bottom right,transparent 49.65%,rgba(212,131,143,.35) 50%,transparent 50.35%),
+            linear-gradient(to bottom left,transparent 49.65%,rgba(212,131,143,.35) 50%,transparent 50.35%)}
+.flap{position:absolute;left:0;right:0;top:0;height:52%;z-index:3;transform-origin:top center;
+ background:linear-gradient(180deg,#f8d7d5,#f2bfc7);border-bottom:1px solid rgba(212,131,143,.4);
+ clip-path:polygon(0 0,100% 0,50% 100%);transition:transform 1.1s ease;border-radius:18px 18px 0 0}
+.seal{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:4;width:56px;height:56px;
+ border-radius:50%;border:1px solid rgba(255,253,248,.9);color:#fffdf8;background:linear-gradient(150deg,#e8a7b4,#d4838f);
+ display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-family:var(--serif);
+ box-shadow:0 0 0 5px rgba(232,167,180,.22),0 12px 26px rgba(190,120,110,.3);transition:opacity .5s}
+.envelope .tap{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#a9766f;
+ letter-spacing:.55em;text-indent:.55em;font-size:.85rem}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.letter{max-width:640px;margin:0 auto;max-height:0;overflow:hidden;opacity:0;
+ transition:max-height 1.8s ease,opacity 1.3s ease .3s,margin 1.1s ease}
+.letter.show{max-height:2400px;opacity:1;margin-top:3.4rem}
+.letter .paper{background:linear-gradient(180deg,#fffdf8,var(--paper));color:var(--paper-ink);
+ border-radius:20px;box-shadow:0 30px 65px rgba(190,120,110,.22),inset 0 0 0 1px rgba(232,167,180,.4);
+ padding:3.2rem clamp(1.6rem,6vw,3.4rem)}
+.letter .paper h3{font-family:var(--kai);font-weight:400;text-align:center;
+ font-size:clamp(2rem,8vw,2.7rem);letter-spacing:.24em;text-indent:.24em;margin-bottom:2rem}
+.letter .paper p{font-family:var(--kai);font-size:1.13rem;line-height:2.25;margin-bottom:.9rem;letter-spacing:.04em}
+.letter .paper .en{text-align:center;color:#c27d8a;font-family:var(--latin);font-style:italic;
+ font-size:1.2rem;letter-spacing:.05em;margin-top:2rem;line-height:1.7}
+.final-photo{margin-top:4.5rem;text-align:center}
+.final-photo .ph{position:relative;padding:12px;border:1px solid rgba(232,167,180,.35);border-radius:20px;
+ background:var(--cream);box-shadow:0 30px 65px rgba(190,120,110,.22);
+ width:min(100%,640px);margin:0 auto}
+.final-photo img{width:100%;display:block;border-radius:13px}
+.final-photo figcaption{margin-top:2rem;font-family:var(--kai);font-size:1.35rem;letter-spacing:.4em;text-indent:.4em}
+.final-photo figcaption small{display:block;margin-top:.7rem;font-family:var(--serif);
+ color:var(--muted);font-size:.9rem;letter-spacing:.45em}
+footer{max-width:1060px;margin:0 auto;padding:0 clamp(1.4rem,6vw,4rem) 4.5rem}
+.footer-in{border-top:1px solid var(--gold-dim);padding-top:1.8rem;display:flex;
+ justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+footer .latin{font-family:var(--latin);color:var(--gold);letter-spacing:.5em;font-size:.95rem}
+footer .cn{color:var(--muted);letter-spacing:.4em;font-size:.9rem}
+#musicBtn{position:fixed;right:1.2rem;bottom:1.2rem;z-index:50;width:52px;height:52px;border-radius:50%;
+ border:1px solid rgba(232,167,180,.55);background:rgba(255,250,242,.9);color:var(--gold);font-size:1.15rem;cursor:pointer;
+ box-shadow:0 14px 30px rgba(190,120,110,.25);-webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px)}
+#musicBtn.playing{animation:spin 9s linear infinite;border-color:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){
+ .w-lg{width:94%} .w-md{width:84%} .w-md2{width:78%} .w-sm{width:70%}
+ .hero-vert{opacity:.55} .counter .lead{width:100%;padding-bottom:0}
+ .year{margin:5.5rem 0 3.4rem} .card{margin-bottom:4.4rem}
+}
+</style><style>
+html.locked body{overflow:hidden}
+html.locked body>*:not(.lock-screen){display:none!important}
+.lock-screen{display:none}
+html.locked .lock-screen{display:flex;position:fixed;inset:0;z-index:200;
+ flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:2rem 1.4rem;overflow:hidden;
+ background:radial-gradient(900px 620px at 85% -5%,rgba(246,198,168,.6),transparent 62%),
+  radial-gradient(820px 760px at -12% 45%,rgba(232,167,180,.42),transparent 66%),
+  radial-gradient(760px 660px at 106% 82%,rgba(250,214,190,.55),transparent 66%),
+  linear-gradient(180deg,#fff9f1,#fdf3e7 45%,#fdeee3)}
+.lock-screen .lock-en{font-family:var(--latin);letter-spacing:.55em;text-indent:.55em;
+ color:var(--gold);font-size:clamp(.85rem,3vw,1.05rem)}
+.lock-screen .lock-heart{color:var(--rose);font-size:2rem;margin:1.6rem 0 .4rem;
+ animation:pulse 2.8s ease-in-out infinite}
+.lock-screen h1{font-family:var(--kai);font-weight:400;letter-spacing:.14em;text-indent:.14em;
+ font-size:clamp(2.4rem,11vw,4.2rem);line-height:1.25}
+.lock-screen .lock-sub{margin-top:1.3rem;color:var(--muted);letter-spacing:.34em;text-indent:.34em;
+ font-size:clamp(.9rem,3.4vw,1.05rem);line-height:2}
+.lock-count{display:flex;gap:clamp(1rem,5vw,2.4rem);margin-top:3rem;align-items:flex-end}
+.lock-count .unit{text-align:center}
+.lock-count .num{font-family:var(--latin);font-size:clamp(2.7rem,12vw,4.4rem);line-height:.95;
+ color:var(--gold);font-variant-numeric:tabular-nums}
+.lock-count .lab{margin-top:.5rem;font-size:.8rem;letter-spacing:.5em;text-indent:.5em;color:var(--muted)}
+.lock-screen .lock-foot{margin-top:3rem;display:flex;align-items:center;gap:1.1rem;
+ color:var(--muted);letter-spacing:.4em;text-indent:.4em;font-size:.88rem}
+.lock-screen .lock-foot::before,.lock-screen .lock-foot::after{content:"";width:52px;height:1px;background:var(--gold-dim)}
+</style>
+<script>if(Date.now()<new Date('2027-01-01T00:00:00+08:00').getTime())document.documentElement.classList.add('locked');</script>
+</head><body>
+<div class="lock-screen" id="lockScreen">
+ <div class="lock-en">THREE YEARS</div>
+ <div class="lock-heart">♥</div>
+ <h1>还没到时间哦</h1>
+ <p class="lock-sub">2027年1月1日凌晨0点<br>为你打开</p>
+ <div class="lock-count">
+  <div class="unit"><div class="num" id="lockD">0</div><div class="lab">天</div></div>
+  <div class="unit"><div class="num" id="lockH">00</div><div class="lab">时</div></div>
+  <div class="unit"><div class="num" id="lockM">00</div><div class="lab">分</div></div>
+  <div class="unit"><div class="num" id="lockS">00</div><div class="lab">秒</div></div>
+ </div>
+ <div class="lock-foot">和你在一起的每一天</div>
+</div>
+<script>
+(function(){
+  var UNLOCK = new Date('2027-01-01T00:00:00+08:00').getTime();
+  var pad2 = function(n){ return String(n).padStart(2,'0'); };
+  function lockTick(){
+    var diff = UNLOCK - Date.now();
+    if (diff <= 0){
+      document.documentElement.classList.remove('locked');
+      var ls = document.getElementById('lockScreen');
+      if (ls) ls.remove();
+      clearInterval(timer);
+      window.scrollTo(0,0);
+      return;
+    }
+    var d = Math.floor(diff/864e5); diff -= d*864e5;
+    var h = Math.floor(diff/36e5);  diff -= h*36e5;
+    var m = Math.floor(diff/6e4);   diff -= m*6e4;
+    var s = Math.floor(diff/1e3);
+    document.getElementById('lockD').textContent = d;
+    document.getElementById('lockH').textContent = pad2(h);
+    document.getElementById('lockM').textContent = pad2(m);
+    document.getElementById('lockS').textContent = pad2(s);
+  }
+  var timer = setInterval(lockTick, 1000);
+  lockTick();
+})();
+</script>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<section class="hero">
+ <div class="hero-top"><span class="est">EST. 2024 . 01 . 01</span><span class="vol">THREE YEARS</span></div>
+ <div class="hero-mid">
+  <div class="hero-title">
+   <div class="en">A THOUSAND YEARS</div>
+   <h1>我们<span class="l2">在<em>一起</em><span class="heart">♥</span></span></h1>
+   <div class="hero-sub"><span class="rule"></span>
+    <p>和你在一起的每一天<br>二〇二四 · 元旦 — 二〇二七 · 元旦</p></div>
+  </div>
+  <div class="hero-vert">三周年<small>2024 — 2027</small></div>
+ </div>
+ <div class="hero-bottom">
+  <div class="counter">
+   <div class="lead">我们已经<br>走过</div>
+   <div class="unit"><div class="num" id="d">0</div><div class="lab">天</div></div>
+   <div class="unit"><div class="num" id="h">00</div><div class="lab">时</div></div>
+   <div class="unit"><div class="num" id="m">00</div><div class="lab">分</div></div>
+   <div class="unit"><div class="num" id="s">00</div><div class="lab">秒</div></div>
+  </div>
+  <div class="scroll-hint">往下划 · 看我们的三年 <span class="arr">↓</span></div>
+ </div>
+</section>
+
+<main>
+<div class="year reveal"><div class="year-big">壹</div>
+      <div class="year-meta"><span class="year-en">FIRST YEAR</span><span class="year-cn">第一年</span>
+      <span class="year-num">2024</span></div></div>
+<figure class="card w-lg pos-l reveal" id="photo-0">
+  <div class="ph"><img class="zoomable" data-idx="0" data-date="2024.04.05" data-place="重庆 · 江津" loading="lazy" src="__ASSET_3__" alt="合照 2024.04.05">
+  <div class="date-big">04<span>.</span>05</div></div>
+  <figcaption><span class="no">No.01</span><span class="line"></span><span class="dt">2024 年 4 月 5 日<span class="place">重庆 · 江津</span></span></figcaption>
+</figure>
+<figure class="card w-sm pos-r reveal" id="photo-1">
+  <div class="ph"><img class="zoomable" data-idx="1" data-date="2024.04.27" data-place="" loading="lazy" src="__ASSET_4__" alt="合照 2024.04.27">
+  <div class="date-big">04<span>.</span>27</div></div>
+  <figcaption><span class="no">No.02</span><span class="line"></span><span class="dt">2024 年 4 月 27 日</span></figcaption>
+</figure>
+<figure class="card w-md pos-l2 reveal" id="photo-2">
+  <div class="ph"><img class="zoomable" data-idx="2" data-date="2024.05.04" data-place="重庆 · 南岸" loading="lazy" src="__ASSET_5__" alt="合照 2024.05.04">
+  <div class="date-big">05<span>.</span>04</div></div>
+  <figcaption><span class="no">No.03</span><span class="line"></span><span class="dt">2024 年 5 月 4 日<span class="place">重庆 · 南岸</span></span></figcaption>
+</figure>
+<figure class="card w-md2 pos-r2 reveal" id="photo-3">
+  <div class="ph"><img class="zoomable" data-idx="3" data-date="2024.08.09" data-place="重庆 · 江津" loading="lazy" src="__ASSET_6__" alt="合照 2024.08.09">
+  <div class="date-big">08<span>.</span>09</div></div>
+  <figcaption><span class="no">No.04</span><span class="line"></span><span class="dt">2024 年 8 月 9 日<span class="place">重庆 · 江津</span></span></figcaption>
+</figure>
+<div class="year reveal"><div class="year-big">贰</div>
+      <div class="year-meta"><span class="year-en">SECOND YEAR</span><span class="year-cn">第二年</span>
+      <span class="year-num">2025</span></div></div>
+<figure class="card w-lg pos-l reveal" id="photo-4">
+  <div class="ph"><img class="zoomable" data-idx="4" data-date="2025.01.18" data-place="" loading="lazy" src="__ASSET_7__" alt="合照 2025.01.18">
+  <div class="date-big">01<span>.</span>18</div></div>
+  <figcaption><span class="no">No.05</span><span class="line"></span><span class="dt">2025 年 1 月 18 日</span></figcaption>
+</figure>
+<figure class="card w-sm pos-r reveal" id="photo-5">
+  <div class="ph"><img class="zoomable" data-idx="5" data-date="2025.06.11" data-place="" loading="lazy" src="__ASSET_8__" alt="合照 2025.06.11">
+  <div class="date-big">06<span>.</span>11</div></div>
+  <figcaption><span class="no">No.06</span><span class="line"></span><span class="dt">2025 年 6 月 11 日</span></figcaption>
+</figure>
+<figure class="card w-md pos-l2 reveal" id="photo-6">
+  <div class="ph"><img class="zoomable" data-idx="6" data-date="2025.07.25" data-place="重庆 · 大渡口" loading="lazy" src="__ASSET_9__" alt="合照 2025.07.25">
+  <div class="date-big">07<span>.</span>25</div></div>
+  <figcaption><span class="no">No.07</span><span class="line"></span><span class="dt">2025 年 7 月 25 日<span class="place">重庆 · 大渡口</span></span></figcaption>
+</figure>
+<figure class="card w-md2 pos-r2 reveal" id="photo-7">
+  <div class="ph"><img class="zoomable" data-idx="7" data-date="2025.08.28" data-place="" loading="lazy" src="__ASSET_10__" alt="合照 2025.08.28">
+  <div class="date-big">08<span>.</span>28</div></div>
+  <figcaption><span class="no">No.08</span><span class="line"></span><span class="dt">2025 年 8 月 28 日</span></figcaption>
+</figure>
+<figure class="card w-lg pos-l reveal" id="photo-8">
+  <div class="ph"><img class="zoomable" data-idx="8" data-date="2025.10.01" data-place="重庆 · 渝中" loading="lazy" src="__ASSET_11__" alt="合照 2025.10.01">
+  <div class="date-big">10<span>.</span>01</div></div>
+  <figcaption><span class="no">No.09</span><span class="line"></span><span class="dt">2025 年 10 月 1 日<span class="place">重庆 · 渝中</span></span></figcaption>
+</figure>
+<figure class="card w-sm pos-r reveal" id="photo-9">
+  <div class="ph"><img class="zoomable" data-idx="9" data-date="2025.10.25" data-place="重庆 · 两江新区" loading="lazy" src="__ASSET_12__" alt="合照 2025.10.25">
+  <div class="date-big">10<span>.</span>25</div></div>
+  <figcaption><span class="no">No.10</span><span class="line"></span><span class="dt">2025 年 10 月 25 日<span class="place">重庆 · 两江新区</span></span></figcaption>
+</figure>
+<figure class="card w-md pos-l2 reveal" id="photo-10">
+  <div class="ph"><img class="zoomable" data-idx="10" data-date="2025.12.21" data-place="重庆 · 两江新区" loading="lazy" src="__ASSET_13__" alt="合照 2025.12.21">
+  <div class="date-big">12<span>.</span>21</div></div>
+  <figcaption><span class="no">No.11</span><span class="line"></span><span class="dt">2025 年 12 月 21 日<span class="place">重庆 · 两江新区</span></span></figcaption>
+</figure>
+<div class="year reveal"><div class="year-big">叁</div>
+      <div class="year-meta"><span class="year-en">THIRD YEAR</span><span class="year-cn">第三年</span>
+      <span class="year-num">2026</span></div></div>
+<figure class="card w-md2 pos-r2 reveal" id="photo-11">
+  <div class="ph"><img class="zoomable" data-idx="11" data-date="2026.01.24" data-place="香港 · 尖沙咀" loading="lazy" src="__ASSET_14__" alt="合照 2026.01.24">
+  <div class="date-big">01<span>.</span>24</div></div>
+  <figcaption><span class="no">No.12</span><span class="line"></span><span class="dt">2026 年 1 月 24 日<span class="place">香港 · 尖沙咀</span></span></figcaption>
+</figure>
+<figure class="card w-lg pos-l reveal" id="photo-12">
+  <div class="ph"><img class="zoomable" data-idx="12" data-date="2026.03.08" data-place="四川 · 德阳" loading="lazy" src="__ASSET_15__" alt="合照 2026.03.08">
+  <div class="date-big">03<span>.</span>08</div></div>
+  <figcaption><span class="no">No.13</span><span class="line"></span><span class="dt">2026 年 3 月 8 日<span class="place">四川 · 德阳</span></span></figcaption>
+</figure>
+<figure class="card w-sm pos-r reveal" id="photo-13">
+  <div class="ph"><img class="zoomable" data-idx="13" data-date="2026.04.26" data-place="重庆 · 江津" loading="lazy" src="__ASSET_16__" alt="合照 2026.04.26">
+  <div class="date-big">04<span>.</span>26</div></div>
+  <figcaption><span class="no">No.14</span><span class="line"></span><span class="dt">2026 年 4 月 26 日<span class="place">重庆 · 江津</span></span></figcaption>
+</figure>
+<figure class="card w-md pos-l2 reveal" id="photo-14">
+  <div class="ph"><img class="zoomable" data-idx="14" data-date="2026.05.20" data-place="重庆 · 大学城" loading="lazy" src="__ASSET_17__" alt="合照 2026.05.20">
+  <div class="date-big">05<span>.</span>20</div></div>
+  <figcaption><span class="no">No.15</span><span class="line"></span><span class="dt">2026 年 5 月 20 日<span class="place">重庆 · 大学城</span></span></figcaption>
+</figure>
+<figure class="card w-md2 pos-r2 reveal" id="photo-15">
+  <div class="ph"><img class="zoomable" data-idx="15" data-date="2026.06.24" data-place="重庆 · 大学城" loading="lazy" src="__ASSET_18__" alt="合照 2026.06.24">
+  <div class="date-big">06<span>.</span>24</div></div>
+  <figcaption><span class="no">No.16</span><span class="line"></span><span class="dt">2026 年 6 月 24 日<span class="place">重庆 · 大学城</span></span></figcaption>
+</figure>
+<figure class="card w-lg pos-l reveal" id="photo-16">
+  <div class="ph"><img class="zoomable" data-idx="16" data-date="2026.08.18" data-place="福州 · 仓山" loading="lazy" src="__ASSET_19__" alt="合照 2026.08.18">
+  <div class="date-big">08<span>.</span>18</div></div>
+  <figcaption><span class="no">No.17</span><span class="line"></span><span class="dt">2026 年 8 月 18 日<span class="place">福州 · 仓山</span></span></figcaption>
+</figure>
+<figure class="card w-sm pos-r reveal" id="photo-17">
+  <div class="ph"><img class="zoomable" data-idx="17" data-date="2026.10.17" data-place="重庆 · 南岸" loading="lazy" src="__ASSET_20__" alt="合照 2026.10.17">
+  <div class="date-big">10<span>.</span>17</div></div>
+  <figcaption><span class="no">No.18</span><span class="line"></span><span class="dt">2026 年 10 月 17 日<span class="place">重庆 · 南岸</span></span></figcaption>
+</figure>
+<figure class="card w-md pos-l2 reveal" id="photo-18">
+  <div class="ph"><img class="zoomable" data-idx="18" data-date="2026.11.14" data-place="重庆 · 两江新区" loading="lazy" src="__ASSET_21__" alt="合照 2026.11.14">
+  <div class="date-big">11<span>.</span>14</div></div>
+  <figcaption><span class="no">No.19</span><span class="line"></span><span class="dt">2026 年 11 月 14 日<span class="place">重庆 · 两江新区</span></span></figcaption>
+</figure>
+<figure class="card w-md2 pos-r2 reveal" id="photo-19">
+  <div class="ph"><img class="zoomable" data-idx="19" data-date="2026.12.05" data-place="重庆 · 铜梁" loading="lazy" src="__ASSET_22__" alt="合照 2026.12.05">
+  <div class="date-big">12<span>.</span>05</div></div>
+  <figcaption><span class="no">No.20</span><span class="line"></span><span class="dt">2026 年 12 月 5 日<span class="place">重庆 · 铜梁</span></span></figcaption>
+</figure>
+</main>
+
+<section class="footprints">
+ <div class="finale-head"><span class="en">OUR FOOTPRINTS</span><h2>我们的足迹</h2><span class="rule"></span></div>
+ <div class="map-wrap reveal">
+<svg viewBox="0 0 1000 727" role="img" aria-label="我们的足迹地图"><path class="prov" d="M703.9,269.7L706.3,267.9L697.9,267.2L692.8,260.4L689.8,262.0L690.1,263.5L687.9,263.0L689.7,266.1L686.5,265.6L685.1,268.1L678.7,270.5L682.0,275.9L673.9,280.4L675.7,284.5L673.7,285.1L674.3,287.7L679.5,290.5L685.7,288.9L689.4,291.8L688.9,290.1L690.9,288.8L695.1,288.8L697.6,285.3L695.0,283.1L694.9,280.3L704.0,278.3L704.6,276.6L701.7,271.3L703.9,269.7Z"/><path class="prov" d="M710.6,292.6L713.2,289.2L708.8,289.2L706.5,282.9L707.1,281.0L710.8,281.6L710.7,279.8L705.0,276.1L701.5,279.7L701.2,287.8L697.3,286.7L695.4,288.4L697.0,298.2L694.5,299.7L694.4,305.1L702.4,309.0L710.0,306.5L708.7,303.7L711.9,303.1L712.2,298.0L715.3,295.9L711.2,293.1L706.9,293.8L710.6,292.6Z"/><path class="prov" d="M705.8,268.4L701.7,271.3L702.0,273.8L710.7,279.8L710.8,281.6L706.6,282.0L708.5,288.7L713.2,289.2L711.3,293.5L722.1,302.1L723.9,300.9L723.5,297.8L729.0,298.0L734.5,293.3L736.0,286.1L738.7,283.1L744.0,281.7L740.3,276.5L739.0,270.4L734.2,270.4L733.1,267.8L727.7,265.0L730.2,262.2L729.2,260.6L734.0,255.5L719.8,255.0L716.4,247.4L719.6,245.2L719.0,241.1L716.1,241.5L716.0,238.9L713.9,237.8L714.7,234.8L711.1,230.3L697.2,234.4L695.2,242.6L687.5,242.3L684.1,246.5L679.9,243.4L672.2,247.8L672.7,249.9L664.5,250.0L665.7,245.2L663.4,239.3L658.9,240.1L658.9,242.6L654.0,246.3L654.5,251.6L649.7,252.2L649.2,255.5L651.1,257.1L647.9,259.7L651.7,263.0L655.7,273.8L659.2,274.3L649.4,280.7L657.1,283.5L657.3,287.7L659.8,289.2L656.3,298.9L649.2,299.0L647.1,301.1L648.2,305.0L643.8,308.9L643.6,314.5L648.1,316.5L650.7,325.4L653.0,326.0L647.2,336.2L647.2,341.9L642.3,344.8L644.2,349.6L660.1,356.2L665.3,355.8L665.3,357.5L669.9,354.4L672.5,356.6L674.2,353.7L671.0,348.8L674.3,343.8L677.5,342.8L682.2,332.6L686.3,332.1L687.9,327.8L689.4,329.9L695.3,322.7L705.4,322.6L707.7,318.3L710.7,317.1L713.6,312.4L710.8,312.5L708.6,307.6L702.4,309.0L694.4,305.1L694.5,299.7L697.0,298.2L695.4,288.4L690.9,288.8L688.9,290.1L689.4,291.8L685.7,288.9L678.6,290.4L674.9,288.8L673.6,285.8L675.7,284.5L673.9,280.4L682.0,275.9L678.7,270.5L685.1,268.1L686.5,265.6L689.7,266.1L687.9,263.0L690.1,263.5L689.8,262.0L692.3,260.6L697.9,267.2L705.8,268.4ZM701.7,279.4L694.9,280.3L695.0,283.1L697.6,285.3L696.7,287.0L701.2,287.8L701.7,279.4ZM710.9,293.0L706.7,293.4L710.9,293.0Z"/><path class="prov" d="M593.3,385.6L600.4,385.3L605.5,381.6L612.2,380.9L616.0,376.7L620.0,376.8L620.0,372.4L631.3,373.8L644.8,365.6L646.5,351.4L642.3,344.8L647.2,341.9L647.2,336.2L653.0,326.0L650.7,325.4L648.1,316.5L643.6,314.5L643.8,308.9L648.2,305.0L647.1,301.1L649.2,299.0L656.3,298.9L659.8,289.2L657.3,287.7L657.1,283.5L649.4,280.7L659.2,274.3L655.7,273.8L652.9,266.7L651.8,270.7L647.5,270.9L643.8,274.2L635.4,273.8L630.9,277.7L626.3,275.2L624.0,276.0L618.1,288.3L611.1,287.5L608.9,292.0L605.4,292.4L607.1,294.5L602.9,300.9L601.2,310.9L595.4,316.0L595.6,320.6L599.0,324.2L599.9,328.3L597.5,330.7L598.3,333.5L593.4,338.7L593.6,345.4L595.2,347.2L594.4,355.3L597.0,365.6L591.0,380.2L590.9,383.8L593.3,385.6Z"/><path class="prov" d="M383.7,226.8L394.4,248.9L390.9,253.1L396.4,259.7L402.1,263.2L402.3,270.0L407.4,266.0L409.6,269.2L409.4,267.3L412.5,265.8L414.3,267.9L415.5,264.3L430.3,264.0L432.3,267.1L431.3,275.6L426.1,280.7L419.7,283.2L432.5,287.1L436.5,292.6L441.9,292.5L441.8,299.8L444.0,301.4L448.1,299.9L449.7,304.7L456.8,306.9L461.5,302.5L458.8,298.2L467.5,295.4L476.3,298.4L481.7,293.9L493.5,292.2L492.8,294.6L495.2,300.6L489.8,307.2L482.8,311.9L484.7,316.7L481.9,319.0L482.7,322.4L495.0,331.2L520.0,323.6L523.3,302.1L526.1,297.4L528.3,297.5L528.3,295.3L533.4,293.1L536.2,293.1L539.2,299.8L531.5,313.5L538.8,317.2L542.7,316.7L546.2,320.7L555.3,323.8L556.0,326.5L567.9,325.9L568.2,318.8L570.4,321.2L572.5,319.3L570.5,315.7L572.3,311.3L586.1,298.3L585.8,295.1L590.8,294.9L589.7,291.5L593.4,294.3L595.6,292.9L597.2,295.2L605.3,289.0L604.6,293.1L608.5,292.2L611.1,287.5L618.1,288.3L624.0,276.0L626.3,275.2L630.9,277.7L635.4,273.8L642.9,274.5L647.5,270.9L651.8,270.7L652.9,266.7L651.7,263.0L647.9,259.7L651.1,257.1L648.7,253.6L654.5,251.6L654.0,246.3L658.9,242.6L659.7,239.6L664.5,240.3L665.7,245.2L664.5,250.0L669.9,250.5L679.9,243.4L684.1,246.5L687.5,242.3L695.2,242.6L697.2,234.4L710.8,230.2L714.7,234.8L713.9,237.8L716.0,238.9L716.1,241.5L719.0,241.1L719.6,245.2L716.4,247.4L720.3,255.5L727.7,254.3L733.3,256.1L736.8,250.6L734.8,246.3L736.3,240.5L733.9,238.3L738.1,234.7L743.5,238.0L747.6,248.1L753.4,240.2L763.0,237.3L768.0,233.0L773.0,233.7L776.8,228.9L784.1,229.0L785.1,227.6L783.4,226.1L784.7,225.9L791.3,228.4L797.3,226.1L797.8,223.0L802.7,222.8L804.8,215.7L798.7,213.3L802.2,210.6L798.9,202.9L799.8,200.3L795.7,196.3L795.6,193.6L788.5,197.9L782.1,198.5L782.3,194.2L779.9,192.3L780.5,188.5L778.6,185.8L781.6,178.7L777.8,174.2L777.3,170.7L772.1,169.5L775.3,164.2L781.8,168.6L784.9,166.3L785.8,168.8L789.6,170.4L790.4,163.3L794.4,162.8L796.5,159.9L793.7,153.6L803.2,151.4L803.3,147.4L801.7,148.7L802.0,146.4L798.4,145.3L799.6,148.5L793.7,150.5L792.0,146.1L790.1,145.8L791.3,143.9L787.5,142.9L784.4,138.5L787.2,134.7L796.2,130.2L813.6,115.6L817.1,122.6L816.1,124.3L817.9,123.1L817.8,115.2L822.4,104.3L828.9,102.9L829.7,97.8L827.4,93.9L828.9,93.6L828.4,88.0L830.6,85.9L829.5,85.2L833.9,79.1L838.6,76.3L837.4,72.7L841.2,70.3L842.2,67.0L831.0,55.7L827.4,55.0L823.2,60.5L817.3,60.4L816.0,62.5L804.9,60.1L800.6,62.6L793.7,61.8L787.7,47.1L790.3,43.6L785.4,42.7L780.5,38.5L776.9,42.7L773.2,42.3L772.1,39.8L764.8,36.8L774.4,28.7L772.7,24.4L769.8,22.5L759.1,23.9L746.5,33.5L747.2,37.1L753.4,35.9L757.7,38.0L756.0,42.2L758.5,45.4L756.5,49.9L747.4,54.7L742.3,66.0L732.2,79.7L735.8,80.2L735.7,84.0L731.6,87.5L723.4,88.5L711.3,96.5L693.9,90.2L679.4,116.0L679.7,120.9L675.1,122.9L675.9,127.5L681.6,132.1L686.8,128.3L695.1,127.9L704.5,132.9L711.3,125.6L723.3,126.1L741.5,141.5L744.9,147.2L744.6,151.7L736.1,153.0L728.8,149.7L726.8,151.4L719.3,150.4L710.3,154.6L705.1,153.4L704.3,157.7L695.8,157.3L691.8,159.0L686.9,165.3L687.1,169.1L685.3,170.7L672.5,176.5L659.5,176.6L652.6,184.9L644.9,189.0L632.5,187.2L626.0,182.7L617.5,183.1L613.1,188.4L609.8,196.5L617.0,204.6L618.3,209.4L603.5,216.4L594.2,227.1L580.1,233.1L569.0,234.6L547.1,233.3L519.7,243.2L508.1,250.3L500.4,248.8L500.5,244.6L490.0,246.0L482.8,244.5L471.6,239.3L461.4,237.7L457.2,232.5L442.3,229.2L420.8,231.2L383.7,226.8Z"/><path class="prov" d="M802.1,285.1L811.2,284.4L811.9,285.9L815.0,279.4L821.3,273.8L836.3,266.1L834.8,262.9L838.0,258.3L834.1,253.8L832.5,248.5L830.4,248.5L830.1,245.6L830.1,242.7L833.2,239.6L830.3,239.4L830.1,236.6L826.5,232.5L826.9,230.2L825.0,226.7L823.4,226.9L823.5,220.2L816.9,225.8L815.4,225.1L816.3,221.4L813.9,218.3L810.0,217.4L806.3,213.3L802.7,222.8L797.8,223.0L797.3,226.1L791.3,228.4L784.7,225.9L783.4,226.1L785.1,227.6L784.1,229.0L776.8,228.9L773.0,233.7L768.0,233.0L763.0,237.3L753.4,240.2L747.6,248.1L743.5,238.0L738.1,234.7L733.9,238.3L736.3,240.5L734.8,246.3L736.5,252.4L729.2,260.6L730.2,262.2L727.7,265.0L733.1,267.8L734.2,270.4L739.0,270.4L740.3,276.5L743.7,281.2L753.8,277.1L755.9,272.1L763.9,264.1L774.9,263.6L777.0,267.8L780.1,268.0L781.7,270.9L776.8,276.3L777.7,278.5L770.5,283.4L769.1,288.2L765.5,289.6L766.2,293.1L770.1,294.8L773.4,293.3L771.3,295.3L771.9,298.8L771.3,297.3L770.0,299.7L763.3,301.9L764.1,305.7L773.2,302.8L772.6,300.2L776.5,300.9L775.4,299.7L778.8,299.2L784.3,292.4L802.1,285.1Z"/><path class="prov" d="M898.4,234.2L900.8,233.1L903.1,222.8L909.2,224.9L908.8,228.4L911.7,231.5L913.1,230.2L915.0,234.0L914.2,229.2L911.2,228.0L922.9,224.1L925.7,213.2L918.5,214.4L911.3,210.2L910.6,202.6L906.0,206.7L904.0,202.9L900.7,205.9L892.9,207.0L892.5,211.3L887.0,212.4L884.6,208.6L885.1,206.2L880.5,200.4L878.9,193.5L873.8,196.7L874.5,200.9L869.6,202.1L864.9,195.5L866.0,192.3L860.0,191.0L857.9,192.5L856.9,187.5L858.6,185.1L856.6,181.5L850.3,179.2L841.2,180.9L836.4,177.3L836.3,174.1L831.1,176.5L826.9,176.7L824.0,173.7L823.6,175.5L815.9,175.5L809.6,169.2L810.2,164.3L807.9,158.8L797.6,159.4L794.4,162.8L790.4,163.3L789.6,170.4L785.8,168.8L784.9,166.3L781.8,168.6L775.3,164.2L772.1,169.5L777.3,170.7L777.8,174.2L781.6,178.7L778.6,185.8L780.5,188.5L779.9,192.3L782.3,194.2L782.1,198.5L788.5,197.9L795.6,193.6L795.7,196.3L799.8,200.3L798.9,202.9L801.9,209.1L800.8,212.3L798.5,212.2L800.3,214.9L804.8,215.7L807.3,213.9L810.0,217.4L813.9,218.3L816.3,221.4L815.4,225.1L816.9,225.8L823.5,220.2L823.4,226.9L825.0,226.7L826.9,230.2L826.5,232.5L830.1,236.6L830.3,239.4L833.2,239.6L830.0,243.0L830.4,248.5L832.5,248.5L834.1,253.8L838.0,258.3L834.7,263.7L841.9,263.0L849.8,254.5L850.9,248.6L856.1,245.8L861.2,252.2L874.8,254.5L878.1,250.4L873.6,242.2L888.1,241.7L894.7,233.3L898.4,234.2Z"/><path class="prov" d="M802.7,160.4L808.9,159.1L810.2,164.3L809.0,165.9L810.6,167.8L809.6,169.2L815.9,175.5L823.6,175.5L824.0,173.7L826.9,176.7L831.1,176.5L836.3,174.1L836.4,177.3L841.2,180.9L850.3,179.2L856.6,181.5L858.6,185.1L856.9,187.5L857.9,192.5L860.0,191.0L866.0,192.3L864.9,195.5L869.6,202.1L874.5,200.9L873.8,196.7L878.9,193.5L880.5,200.4L885.1,206.2L884.6,208.6L887.0,212.4L892.5,211.3L892.9,207.0L900.7,205.9L904.0,202.9L906.0,206.7L910.6,202.6L911.3,210.2L918.5,214.4L921.1,213.0L922.9,214.6L925.5,213.1L923.8,212.5L925.6,202.6L922.4,189.7L920.1,187.0L928.6,184.5L934.7,177.5L951.7,183.6L954.6,181.6L954.7,175.7L959.9,171.9L959.8,167.9L963.1,165.8L963.6,161.5L966.8,159.8L967.4,156.9L965.9,155.5L968.4,152.3L969.3,145.7L971.8,143.3L971.1,139.0L977.3,136.1L980.6,131.5L977.1,126.3L979.0,121.0L985.6,117.5L971.5,118.5L961.0,123.6L954.4,123.3L947.0,127.0L945.4,131.4L921.1,131.9L915.3,123.9L918.2,120.2L916.9,116.1L914.6,116.3L913.3,114.1L915.6,108.9L908.5,109.1L900.5,101.0L897.8,100.8L897.1,98.4L890.2,99.6L885.1,97.2L884.8,95.0L870.1,95.1L865.6,90.6L866.7,82.6L862.4,80.6L861.8,72.6L855.9,66.6L856.9,61.6L854.3,62.4L855.7,59.9L853.8,59.4L854.6,57.4L852.0,56.2L852.9,54.0L848.6,49.4L850.1,45.8L846.1,44.5L848.1,42.7L840.8,36.2L843.1,33.6L836.2,31.8L837.2,29.2L835.1,27.4L827.7,25.1L823.4,27.1L801.9,18.2L773.0,21.5L769.8,22.5L774.9,27.9L764.8,36.8L775.3,43.0L780.5,38.5L785.4,42.7L790.3,43.6L787.7,47.1L793.7,61.8L800.6,62.6L804.9,60.1L816.0,62.5L817.3,60.4L823.2,60.5L827.4,55.0L831.0,55.7L842.2,67.0L841.2,70.3L837.4,72.7L838.6,76.3L833.9,79.1L829.5,85.2L830.6,85.9L828.4,88.0L828.9,93.6L827.4,93.9L829.7,97.8L828.9,102.9L822.4,104.3L817.8,115.2L817.9,123.1L816.1,124.3L817.1,122.6L813.6,115.6L796.2,130.2L787.2,134.7L784.4,138.5L787.5,142.9L791.3,143.9L790.1,145.8L792.0,146.1L794.1,150.8L799.6,148.5L798.4,145.3L802.0,146.4L801.7,148.7L803.3,147.4L803.2,151.4L793.7,153.6L796.5,159.9L802.7,160.4Z"/><path class="prov" d="M760.3,455.0L761.7,455.1L761.8,458.5L766.3,461.6L772.7,458.9L776.9,459.7L777.7,458.0L773.4,449.5L767.4,445.4L763.7,448.1L763.1,452.3L760.0,452.8L760.3,455.0ZM777.4,443.4L767.0,438.5L763.8,440.7L767.8,444.6L774.9,446.9L777.5,446.4L777.4,443.4ZM774.5,449.0L770.0,446.0L774.5,449.0ZM774.6,448.5L779.7,449.4L774.6,448.5Z"/><path class="prov" d="M703.4,386.4L701.1,388.8L699.5,383.4L695.1,378.3L689.6,379.9L688.5,384.8L697.9,389.7L698.8,394.0L701.5,395.9L708.4,396.7L710.3,402.8L716.8,402.4L713.4,412.3L714.9,414.0L717.7,412.9L719.1,420.8L725.5,422.0L727.8,417.5L733.1,420.0L733.8,424.2L731.5,427.2L728.7,424.5L723.3,424.6L725.4,429.6L720.5,434.5L720.1,437.3L721.9,440.3L727.9,443.3L727.8,447.7L725.7,449.1L726.9,450.9L735.7,449.5L736.4,452.0L739.7,453.3L744.8,452.1L747.8,456.2L752.9,456.9L754.0,460.1L757.1,455.9L760.3,455.0L760.0,452.8L763.1,452.3L763.7,448.1L767.8,444.6L763.8,440.7L765.1,439.2L777.4,443.4L775.5,436.9L769.2,432.6L768.7,427.6L761.3,424.1L759.3,411.3L751.0,391.3L740.3,386.2L737.1,382.0L733.9,381.7L734.7,375.6L728.0,377.4L726.7,383.2L721.6,384.5L720.3,389.2L717.1,389.9L717.2,386.7L713.5,384.1L707.8,388.3L703.4,386.4Z"/><path class="prov" d="M721.2,507.9L727.0,508.8L725.9,514.1L728.7,523.9L734.4,524.7L739.8,519.8L742.4,526.9L750.2,524.5L754.7,529.8L758.4,517.9L761.0,515.5L765.0,516.9L761.8,514.5L762.8,511.6L766.0,512.8L769.7,507.7L771.9,508.6L772.9,505.6L770.5,500.8L774.2,496.8L771.6,490.8L777.2,493.1L777.8,482.8L775.1,481.5L780.0,476.7L773.4,474.9L763.4,464.7L766.2,460.7L761.8,458.5L761.7,455.1L757.1,455.9L754.0,460.1L752.9,456.9L747.8,456.2L744.8,452.1L740.9,452.1L737.2,462.1L734.0,462.9L736.6,467.5L728.3,468.6L728.5,476.0L726.1,479.8L715.0,490.0L715.8,494.1L721.1,500.3L721.2,507.9ZM780.4,475.0L782.9,475.9L782.4,472.8L776.7,471.6L778.2,474.9L780.4,475.0ZM780.4,468.4L778.7,469.1L781.5,470.2L780.4,468.4ZM783.7,476.8L784.4,478.1L783.7,476.8ZM776.9,459.7L779.9,463.2L776.9,459.7ZM780.7,481.5L779.1,478.9L780.7,481.5ZM775.4,475.2L776.7,474.8L775.4,472.8L775.4,475.2Z"/><path class="prov" d="M692.1,397.0L692.6,399.4L685.0,402.9L681.9,397.1L677.1,396.0L675.4,399.7L676.7,399.8L675.6,401.6L676.8,405.3L672.2,406.9L671.3,414.1L665.1,414.1L664.8,416.8L669.8,419.4L669.9,424.5L676.6,428.1L681.1,425.0L681.2,439.6L674.5,442.3L672.6,448.6L676.0,452.6L677.8,451.5L683.5,455.1L678.8,461.5L681.1,464.7L681.0,468.7L683.6,470.8L684.7,478.2L691.3,476.5L693.1,473.3L696.8,475.7L693.2,480.4L694.0,483.2L700.2,480.3L699.6,478.0L701.9,476.2L702.4,478.0L705.0,477.6L707.0,482.7L714.3,482.9L716.5,486.0L719.3,485.9L728.5,476.0L728.3,468.6L736.6,467.5L734.0,462.9L737.2,462.1L740.2,455.0L740.1,452.8L736.4,452.0L735.7,449.5L726.9,450.9L725.7,449.1L727.8,447.7L727.9,443.3L724.5,442.8L725.4,441.6L720.1,437.3L720.5,434.5L725.4,429.6L723.3,424.6L728.7,424.5L731.5,427.2L733.8,424.2L733.1,420.0L727.8,417.5L726.3,421.7L720.2,422.1L718.3,419.6L717.7,412.9L714.9,414.0L713.4,412.3L716.8,402.4L710.3,402.8L708.4,396.7L701.5,395.9L698.8,394.0L697.9,389.7L691.9,387.7L689.4,384.6L685.7,386.1L685.1,388.3L688.4,392.1L691.8,392.1L692.1,397.0Z"/><path class="prov visited" d="M730.2,572.2L728.4,569.8L729.9,568.4L728.8,566.7L731.3,567.5L732.1,571.4L732.3,567.3L734.4,568.5L736.2,566.8L732.5,564.1L733.6,562.6L735.8,563.7L735.9,561.5L737.3,562.1L739.6,565.1L740.9,562.6L743.9,562.8L742.6,558.7L740.9,562.4L737.8,559.4L739.7,558.4L741.6,552.0L739.7,549.0L745.3,545.4L742.7,540.9L739.3,540.2L740.7,538.2L744.0,539.8L745.1,537.1L747.0,537.4L743.3,542.1L748.2,539.9L746.9,535.5L753.4,530.1L752.9,527.9L750.2,524.5L742.4,526.9L739.8,519.8L734.4,524.7L728.7,523.9L725.7,507.5L721.0,507.9L719.3,509.2L719.9,511.7L712.0,514.6L710.2,517.4L706.7,513.8L702.9,516.0L703.1,518.1L698.5,520.8L701.1,527.3L699.3,530.9L691.2,536.0L692.1,545.0L689.1,546.5L690.3,550.1L688.4,553.0L684.6,555.0L682.7,565.4L680.2,567.6L680.5,572.4L686.4,575.6L688.8,574.0L691.0,579.3L695.5,578.3L694.6,580.4L698.4,587.5L698.1,593.8L703.2,599.7L705.8,599.1L716.8,585.8L715.1,582.9L716.2,580.0L722.4,579.2L724.0,580.9L726.8,576.0L724.6,574.7L730.0,574.0L728.9,572.9L730.2,572.2ZM720.8,581.0L718.8,583.0L721.6,583.0L720.8,581.0ZM737.6,567.8L739.2,567.6L737.6,567.8ZM717.5,581.2L716.6,580.1L715.4,582.0L717.5,581.2Z"/><path class="prov" d="M717.4,486.5L714.3,482.9L707.0,482.7L705.0,477.6L702.4,478.0L701.9,476.2L699.6,478.0L700.2,480.3L694.0,483.2L692.9,480.7L696.8,475.7L693.1,473.3L687.0,478.8L681.1,480.1L674.8,477.8L671.2,482.1L668.5,480.9L669.1,484.2L666.7,483.0L664.4,484.9L665.8,485.1L665.0,486.4L655.7,487.0L654.8,489.6L650.0,492.3L650.4,495.3L653.2,497.4L652.2,502.7L654.8,507.3L650.7,510.4L651.2,512.9L646.9,514.8L644.1,522.3L644.7,526.2L648.8,525.4L647.2,531.0L649.6,533.9L648.6,539.4L652.5,541.2L650.2,549.3L654.6,549.3L650.9,551.9L649.9,563.1L651.4,566.8L659.4,563.6L662.6,566.3L662.5,569.3L657.1,572.6L653.8,578.3L657.6,581.6L673.2,575.6L677.6,580.4L680.1,580.1L678.7,576.5L681.4,572.4L680.2,567.6L682.7,565.4L684.6,555.0L688.4,553.0L690.3,550.1L689.1,546.5L692.7,543.0L691.1,541.4L691.2,536.0L699.3,530.9L701.1,527.3L698.5,520.8L706.7,513.8L710.2,517.4L712.0,514.6L719.9,511.7L719.3,509.2L721.9,507.2L720.1,497.7L714.9,492.1L717.4,486.5Z"/><path class="prov" d="M688.5,384.8L689.6,379.9L695.1,378.3L699.5,383.4L701.1,388.8L704.3,385.9L707.0,388.2L711.1,387.2L711.0,384.6L713.5,384.1L717.2,386.7L717.1,389.9L720.3,389.2L721.6,384.5L726.7,383.2L728.0,377.4L736.1,376.3L740.7,366.4L744.8,365.5L744.9,363.1L746.3,364.0L747.1,360.9L750.9,359.0L747.9,356.5L748.9,354.5L751.8,354.7L750.6,357.6L757.3,356.0L757.1,350.9L759.2,349.4L759.9,351.4L761.4,349.4L759.5,346.5L762.4,347.4L770.9,342.4L769.6,343.2L772.2,344.5L771.9,343.0L777.9,339.8L780.5,342.2L786.2,341.0L787.0,338.4L785.2,338.4L785.5,336.6L789.1,331.5L780.4,330.6L780.2,328.3L771.0,330.6L768.1,327.0L765.4,327.8L764.1,325.1L757.7,322.9L749.6,325.7L749.9,328.3L743.6,331.8L744.3,334.0L741.9,336.5L735.4,336.9L733.4,333.7L731.0,334.2L729.2,328.9L730.5,326.7L734.3,326.3L734.8,322.3L732.7,323.2L728.7,317.0L723.1,318.7L712.6,313.9L705.4,322.6L695.3,322.7L689.4,329.9L687.9,327.8L686.3,332.1L682.2,332.6L677.5,342.8L672.3,346.3L671.0,348.8L674.4,356.0L672.0,362.4L684.1,356.3L683.3,359.1L667.4,370.6L663.8,376.9L670.1,378.6L675.4,386.2L686.5,386.5L688.5,384.8Z"/><path class="prov" d="M630.4,429.1L638.3,427.6L641.7,430.7L646.6,428.0L646.5,434.4L648.5,439.0L650.6,440.8L653.8,438.9L655.4,440.8L660.1,440.6L659.7,444.5L664.0,446.5L669.3,443.6L671.4,447.9L674.5,442.3L680.7,440.3L681.1,425.0L676.6,428.1L669.9,424.5L669.8,419.4L664.8,416.8L665.1,414.1L671.5,413.7L672.2,406.9L676.8,405.3L675.6,401.6L676.7,399.8L675.4,399.7L676.3,396.7L681.9,397.1L683.7,401.5L686.7,402.5L692.8,399.2L690.9,394.9L691.8,392.1L688.4,392.1L684.1,385.5L674.9,386.0L670.1,378.6L663.8,376.9L667.4,370.6L683.3,359.1L684.1,356.3L672.4,362.7L674.0,355.2L671.6,356.8L668.7,354.4L665.3,357.5L665.3,355.8L660.1,356.2L646.5,351.4L644.8,365.6L636.9,371.4L634.9,370.8L631.3,373.8L620.0,372.4L620.0,376.8L616.0,376.7L612.2,380.9L605.5,381.6L600.4,385.3L593.3,385.6L595.3,390.7L594.3,392.5L597.5,394.1L596.6,399.4L603.2,405.4L602.9,411.7L607.3,416.5L607.2,418.9L612.3,424.5L621.5,428.7L630.4,429.1Z"/><path class="prov" d="M603.9,413.3L602.6,411.7L598.5,414.7L596.5,411.8L590.8,413.4L581.3,411.3L578.4,413.7L584.0,415.3L584.0,418.9L589.8,421.1L590.6,423.7L587.6,425.4L581.5,424.4L579.3,430.2L581.3,433.9L580.7,441.3L583.0,441.8L583.0,444.7L589.2,447.4L590.5,452.3L588.6,459.3L585.6,457.3L577.1,465.3L576.2,462.5L573.7,464.6L572.1,462.0L568.4,465.2L566.5,463.4L564.6,465.7L562.3,465.2L561.9,467.4L564.8,469.8L563.7,477.0L561.4,477.8L563.6,480.4L566.0,477.6L566.5,480.8L569.9,482.4L570.2,487.8L572.4,486.3L573.6,490.8L575.8,491.8L578.3,483.8L582.8,482.2L583.8,479.4L589.1,478.8L593.2,481.8L596.2,480.3L597.5,479.1L595.2,473.7L600.8,472.3L609.4,476.4L616.0,476.7L622.9,481.3L623.7,484.1L626.0,481.8L630.1,482.5L633.4,478.8L634.0,480.9L635.3,479.1L634.1,485.0L637.2,485.4L644.0,477.7L643.6,481.0L645.5,480.9L646.6,482.9L644.9,484.0L646.9,485.5L644.6,489.3L646.0,492.6L649.2,493.6L655.7,487.0L665.0,486.4L665.8,485.1L664.4,484.9L666.7,483.0L669.1,484.2L668.5,480.9L671.2,482.1L674.8,477.8L681.1,480.1L684.7,478.2L683.6,470.8L681.0,468.7L681.1,464.7L678.8,461.5L683.7,456.2L680.4,452.5L676.0,452.6L672.6,447.5L670.6,447.8L669.3,443.6L664.0,446.5L659.7,444.5L660.1,440.6L655.4,440.8L653.8,438.9L650.6,440.8L646.9,436.2L646.6,428.0L641.7,430.7L638.3,427.6L624.3,429.8L612.3,424.5L603.9,413.3Z"/><path class="prov" d="M619.4,576.7L621.7,574.3L622.0,568.1L629.5,569.1L632.9,573.6L634.8,573.0L635.5,567.8L632.6,565.1L638.9,561.7L644.2,565.7L649.9,563.1L650.9,551.9L654.6,549.3L650.2,549.3L652.5,541.2L648.6,539.4L649.6,533.9L647.2,531.0L648.8,525.4L644.7,526.2L644.1,522.3L646.9,514.8L651.2,512.9L650.7,510.4L654.8,507.3L652.2,502.7L653.2,497.4L649.9,493.2L646.0,492.6L644.6,489.3L646.9,485.5L644.9,484.0L646.6,482.9L643.6,481.0L644.0,477.7L636.2,485.6L633.5,482.4L635.3,479.1L623.7,484.1L622.9,481.3L615.2,476.3L609.4,476.4L600.8,472.3L595.2,473.7L597.5,479.1L596.2,480.3L593.2,481.8L589.1,478.8L585.2,479.1L578.3,483.8L575.5,489.8L576.2,499.0L574.5,501.2L576.5,502.3L575.7,507.0L577.6,508.3L576.2,514.3L578.8,521.9L576.2,524.7L573.7,524.2L568.1,531.2L570.5,532.5L578.9,530.3L580.2,533.9L578.4,535.0L580.9,537.6L575.9,538.7L577.9,541.9L575.7,545.9L578.8,546.2L578.6,551.2L583.0,552.4L582.3,554.6L584.3,554.6L583.8,552.3L586.8,548.5L591.4,553.0L597.0,545.8L600.6,547.3L602.8,544.8L607.6,547.0L606.2,553.2L610.9,555.0L608.1,557.7L608.4,561.5L603.2,568.5L602.7,572.1L604.8,572.7L607.5,568.7L610.6,571.2L610.3,578.1L612.2,578.5L614.4,575.7L619.4,576.7Z"/><path class="prov" d="M643.8,625.7L645.5,621.7L644.0,621.8L646.7,619.4L645.7,615.7L649.1,621.2L656.9,618.1L658.8,621.3L660.8,619.8L659.0,617.1L662.1,614.5L662.6,618.5L664.8,619.3L669.7,613.9L675.8,617.2L677.1,613.0L679.8,615.5L687.3,611.3L690.6,611.7L691.5,607.8L695.3,606.5L696.6,600.7L701.5,599.5L697.7,592.5L698.4,587.5L694.6,580.4L695.5,578.3L691.0,579.3L688.8,574.0L686.4,575.6L680.8,572.9L678.7,576.5L680.1,580.1L677.6,580.4L673.2,575.6L657.6,581.6L653.5,577.6L656.1,576.5L659.7,570.1L662.5,569.3L662.6,566.3L659.4,563.6L651.4,566.8L650.8,563.1L644.2,565.7L638.5,561.8L632.6,565.1L635.5,567.8L634.8,573.0L632.9,573.6L629.5,569.1L622.0,568.1L621.7,574.3L618.1,577.7L620.0,584.4L617.1,586.6L618.1,591.2L616.0,594.8L613.6,594.2L612.9,598.0L609.5,601.3L608.9,612.5L599.2,619.0L598.2,620.5L599.8,624.3L598.1,626.4L592.8,626.0L593.5,631.8L587.3,632.1L586.0,636.2L583.2,637.2L583.9,640.3L585.8,640.8L583.5,642.4L581.8,650.5L585.9,663.9L592.8,663.5L595.9,660.4L593.5,652.7L590.2,651.2L590.6,648.2L594.0,645.4L603.7,640.6L618.6,637.5L618.4,635.4L621.2,633.8L624.7,635.4L626.1,633.6L629.3,634.4L631.6,631.3L633.8,632.9L636.3,627.3L639.2,632.3L643.9,628.3L643.8,625.7ZM698.8,601.9L700.7,602.6L700.5,601.0L698.8,601.9ZM632.6,634.8L630.2,636.0L631.4,638.2L632.6,634.8ZM627.5,637.8L629.6,635.3L627.5,637.8ZM594.2,645.8L596.0,647.5L597.3,645.1L594.2,645.8ZM595.5,647.6L592.2,647.4L590.5,650.3L595.8,650.6L595.5,647.6ZM694.8,653.6L696.7,655.3L694.4,656.9L696.2,657.1L697.2,654.4L694.8,653.6ZM681.6,647.3L683.6,648.4L681.6,647.3Z"/><path class="prov" d="M579.1,551.7L576.8,557.5L572.9,556.0L569.8,557.8L572.7,557.7L571.8,561.7L566.5,559.6L565.5,565.7L561.1,561.2L558.1,563.0L557.4,567.6L551.8,569.2L550.2,565.5L547.2,567.5L542.9,559.9L539.1,563.1L539.3,567.1L526.1,572.5L526.6,576.3L524.2,578.7L511.3,571.7L503.6,579.0L500.5,576.8L500.3,580.6L503.3,584.8L504.2,582.1L509.6,583.0L512.1,589.8L524.6,589.3L526.9,593.4L526.1,599.4L523.8,601.7L521.5,600.2L518.1,602.6L519.0,604.0L516.3,605.8L517.1,609.1L521.9,612.0L526.3,610.6L529.6,613.1L532.2,611.4L537.1,614.2L532.7,620.9L534.7,624.7L534.9,630.5L539.7,630.8L540.0,633.3L544.6,634.9L545.8,637.6L553.4,636.5L557.3,639.3L559.4,637.5L559.2,639.6L565.5,636.0L573.6,638.1L572.1,640.3L573.6,641.6L579.8,640.7L581.1,638.3L583.9,640.3L583.2,637.2L586.0,636.2L586.4,632.8L593.5,631.8L592.8,626.0L598.1,626.4L599.8,624.3L598.2,620.5L599.2,619.0L608.9,612.5L609.5,601.3L612.9,598.0L613.6,594.2L616.0,594.8L617.6,592.1L617.1,586.6L620.0,583.5L617.9,578.8L619.4,576.7L614.4,575.7L612.2,578.5L610.0,577.7L610.6,571.2L609.1,569.1L607.5,568.7L604.8,572.7L602.7,572.1L603.2,568.5L608.4,561.5L608.1,557.7L610.9,555.0L606.2,553.2L607.6,547.0L602.8,544.8L600.6,547.3L597.0,545.8L591.4,553.0L586.8,548.5L583.8,554.8L581.5,551.3L579.1,551.7Z"/><path class="prov" d="M589.0,668.0L581.9,668.3L579.3,671.0L576.2,670.1L565.8,681.1L565.8,697.8L580.7,704.5L583.3,703.5L583.9,700.7L588.4,700.0L591.2,695.5L595.2,694.6L598.0,682.3L604.2,676.0L603.9,673.1L602.6,668.2L598.2,665.3L589.0,668.0ZM639.1,898.6L641.1,895.4L639.1,898.6ZM709.7,761.9L711.6,763.2L709.7,761.9ZM613.5,741.1L612.2,742.9L613.5,741.1ZM649.2,908.7L651.7,910.0L656.6,908.1L659.4,902.1L649.2,908.7ZM680.0,867.9L681.0,868.7L681.4,866.5L680.0,867.9ZM578.8,913.8L582.7,910.5L586.5,910.3L581.8,909.6L578.8,913.8ZM690.3,854.6L690.0,856.3L692.8,855.8L690.3,854.6ZM586.3,904.0L588.5,902.0L586.3,904.0ZM594.6,898.8L596.8,898.0L594.6,898.8Z"/><path class="prov visited" d="M529.8,503.3L531.8,502.9L531.3,497.4L534.2,500.9L532.8,504.1L535.1,504.8L537.6,501.4L536.9,498.8L539.5,498.5L539.9,496.4L543.0,496.7L543.6,498.7L545.8,497.1L546.1,490.5L551.6,490.3L553.5,494.9L560.4,492.6L560.8,500.3L565.7,501.5L564.8,506.9L566.2,507.0L566.8,503.8L567.3,509.1L572.8,509.9L576.5,502.3L574.5,501.2L576.1,499.5L575.2,496.4L576.5,493.3L573.6,490.8L572.4,486.3L570.2,487.8L569.9,482.4L566.5,480.8L566.0,477.6L563.6,480.4L561.4,477.8L563.7,477.0L564.8,469.8L561.9,467.4L562.3,465.2L564.6,465.7L566.5,463.4L568.4,465.2L572.1,462.0L573.7,464.6L576.2,462.5L577.1,465.3L585.6,457.3L588.6,459.3L590.5,452.3L589.2,447.4L583.0,444.7L583.0,441.8L575.9,441.5L572.8,437.4L561.9,432.2L562.7,434.2L559.7,436.6L564.2,442.5L558.6,445.8L558.5,448.8L556.2,450.5L556.5,454.4L554.6,455.6L555.5,457.1L553.2,459.4L551.4,457.6L547.4,458.5L546.4,460.4L547.9,462.3L540.6,474.0L535.4,474.2L532.7,468.6L527.5,471.1L525.9,468.5L520.5,466.5L516.4,471.8L519.9,474.4L519.7,476.9L512.8,483.8L514.6,488.1L519.0,488.6L520.6,495.4L527.1,496.0L529.8,503.3Z"/><path class="prov visited" d="M447.1,529.0L446.6,532.4L450.2,535.1L450.6,538.2L452.6,537.4L450.7,540.8L454.6,544.7L454.5,547.9L457.7,551.4L462.0,550.9L469.4,545.2L471.6,548.2L476.2,545.0L477.0,541.5L474.5,534.6L474.3,527.1L483.9,517.5L485.0,513.9L483.0,512.6L485.3,509.0L490.1,507.4L488.6,503.3L489.7,500.6L498.8,501.4L496.2,503.1L496.5,506.9L499.4,508.8L499.2,511.3L496.9,512.5L501.2,516.6L506.2,515.2L508.9,511.6L512.2,513.6L512.8,519.2L516.0,518.0L517.8,520.0L528.7,517.2L527.1,510.9L522.1,511.2L521.0,507.6L518.1,507.2L517.8,503.5L522.0,502.0L523.3,498.8L529.8,504.2L527.1,496.0L520.6,495.4L519.0,488.6L515.2,488.5L513.2,485.6L512.6,483.1L519.7,476.9L519.9,474.4L516.4,471.8L521.0,466.3L527.5,471.1L532.7,468.6L535.4,474.2L540.6,473.9L547.9,462.3L546.4,460.4L547.4,458.5L551.4,457.6L553.2,459.4L555.5,457.1L554.6,455.6L556.5,454.4L556.2,450.5L558.5,448.8L558.6,445.8L564.2,442.5L559.7,436.6L563.6,431.2L559.4,430.7L555.2,433.2L550.5,428.3L546.9,427.9L546.6,425.7L543.0,427.7L540.7,422.3L535.5,421.7L530.5,424.0L525.7,422.0L524.5,419.2L517.4,422.4L515.4,418.0L514.0,419.0L515.1,421.8L510.9,424.0L502.3,423.2L496.7,419.8L498.8,416.4L497.4,415.9L496.9,410.7L498.7,410.3L495.6,408.8L494.9,405.0L492.8,403.3L484.4,403.5L484.4,401.0L478.8,401.0L479.0,395.7L474.8,391.2L469.8,394.4L470.6,395.7L462.5,397.9L467.9,406.1L463.4,410.1L463.5,412.3L462.2,411.0L457.6,414.3L456.7,411.4L459.5,408.0L457.8,404.9L455.0,409.2L456.1,411.2L454.5,414.7L452.2,412.2L450.5,413.6L449.2,411.5L446.4,412.3L446.4,418.4L448.2,420.0L446.9,423.2L439.5,422.9L438.8,425.8L434.9,421.3L430.3,423.6L430.5,419.8L426.6,415.7L424.1,421.8L417.0,419.0L415.8,415.9L408.9,411.2L407.2,404.1L403.3,399.8L403.2,395.6L395.2,393.2L391.5,394.8L390.9,398.8L386.9,400.8L387.5,404.9L392.9,408.7L388.7,413.4L389.3,416.8L386.5,418.6L388.6,423.3L400.3,429.4L403.7,435.8L403.4,439.2L410.9,448.1L409.1,450.5L407.0,448.8L406.4,451.6L412.0,459.9L415.3,505.3L418.6,510.0L419.1,502.9L424.1,497.1L431.4,507.2L428.9,510.7L433.5,516.2L433.5,518.8L439.4,515.0L445.1,528.6L447.1,529.0Z"/><path class="prov" d="M575.8,503.9L572.8,509.9L567.8,509.4L566.8,503.8L566.2,507.0L564.8,506.9L565.7,501.5L560.8,500.3L560.4,492.6L553.5,494.9L551.6,490.3L546.7,490.2L545.8,497.1L543.6,498.7L543.0,496.7L539.9,496.4L539.5,498.5L536.9,498.8L537.6,501.4L535.1,504.8L532.8,504.1L534.2,500.9L531.3,497.4L531.8,502.9L529.8,504.2L523.3,498.8L522.0,502.0L517.8,503.5L518.1,507.2L521.0,507.6L522.1,511.2L526.1,510.3L528.0,512.2L529.2,516.2L527.7,518.0L517.8,520.0L513.6,518.4L510.8,525.8L509.0,524.8L505.9,527.2L500.6,526.5L497.8,523.8L494.8,527.8L491.0,524.3L485.7,531.7L488.5,533.8L488.3,540.9L493.1,542.3L494.0,539.9L498.8,538.5L502.9,544.9L497.0,559.1L505.2,567.1L501.9,570.5L503.4,571.7L500.5,576.8L503.6,579.0L511.3,571.7L524.2,578.7L526.6,576.3L526.1,572.5L539.3,567.1L539.1,563.1L542.9,559.9L547.2,567.5L550.2,565.5L553.0,569.4L557.4,567.6L558.1,563.0L560.5,561.4L565.5,565.7L566.5,559.6L571.8,561.7L572.7,557.7L569.8,557.8L572.9,556.0L576.8,557.5L579.6,549.8L578.8,546.2L575.7,545.9L577.9,541.9L575.9,538.7L579.2,537.5L579.7,531.7L578.0,529.9L570.5,532.5L568.1,531.2L573.7,524.2L576.2,524.7L578.8,521.9L576.7,517.7L577.6,508.3L575.8,507.4L575.8,503.9Z"/><path class="prov" d="M512.8,519.2L512.2,513.6L508.9,511.6L506.2,515.2L500.1,515.9L496.9,512.5L499.2,511.3L499.2,508.3L496.1,505.7L496.2,503.1L498.8,501.4L489.7,500.6L488.6,503.3L490.1,507.4L485.3,509.0L483.0,512.6L485.0,513.9L483.9,517.5L474.3,527.1L474.5,534.6L477.0,541.5L475.8,545.7L471.6,548.2L469.4,545.2L462.0,550.9L457.7,551.4L450.7,540.8L452.6,537.4L450.6,538.2L450.2,535.1L446.6,532.4L447.1,529.0L445.1,528.6L439.4,515.0L433.5,518.8L433.5,516.2L428.9,510.7L431.4,507.2L424.1,497.1L419.1,502.9L419.2,507.8L418.6,510.0L417.6,509.1L415.3,505.3L414.5,489.8L412.4,490.2L412.3,497.4L410.4,498.0L409.3,494.1L406.7,494.9L408.1,509.1L403.0,511.3L401.6,506.1L399.0,510.7L401.9,522.8L403.9,520.0L408.0,522.2L409.2,540.2L408.3,549.8L406.0,550.0L408.0,555.1L405.2,555.3L401.8,561.1L399.5,559.6L399.0,564.2L395.9,567.5L394.3,566.4L392.4,570.1L393.6,574.6L389.6,576.7L389.4,582.4L391.6,582.2L392.9,587.8L389.3,592.4L391.2,594.1L398.3,589.3L410.7,588.1L407.5,591.8L407.4,594.9L410.8,598.4L409.6,599.9L411.3,602.1L410.9,606.3L414.4,608.7L421.1,609.1L421.6,611.8L419.8,611.7L417.7,615.5L418.8,620.2L415.2,626.7L428.1,628.7L428.4,635.5L430.7,635.6L430.7,639.4L432.3,640.1L435.5,638.8L437.8,640.4L446.4,634.2L448.0,644.6L456.6,646.3L457.6,637.2L453.1,625.1L455.1,620.6L464.6,621.6L468.4,614.8L476.7,621.2L481.3,614.1L484.6,618.3L486.4,614.4L491.5,620.0L493.9,614.1L496.2,613.5L498.0,616.4L503.8,613.8L506.1,607.2L511.7,605.3L513.1,602.8L516.6,606.8L519.0,604.0L518.1,602.6L521.5,600.2L523.8,601.7L526.1,599.4L526.9,593.4L523.8,588.7L520.6,590.6L517.4,588.3L515.8,590.7L512.1,589.8L509.6,583.0L504.2,582.1L503.3,584.8L501.2,582.8L499.8,578.4L503.4,571.7L501.9,570.5L505.2,567.1L497.0,559.1L502.6,543.8L498.8,538.5L494.0,539.9L493.1,542.3L489.2,542.0L487.4,536.9L488.5,533.8L485.7,531.7L491.0,524.3L494.8,527.8L497.8,523.8L501.8,526.9L510.8,525.8L512.8,519.2Z"/><path class="prov" d="M265.3,356.7L252.8,351.4L250.3,352.8L245.6,349.1L231.3,351.8L229.0,350.2L210.8,355.2L207.2,361.5L200.2,365.2L194.8,362.6L191.3,363.3L177.2,370.9L160.7,370.1L158.2,364.9L150.3,364.0L143.4,369.1L143.3,371.6L137.9,373.3L128.6,370.0L126.4,371.8L118.0,369.2L115.4,372.1L116.9,373.8L111.6,377.2L108.0,388.0L95.9,389.1L94.1,394.2L89.9,395.6L91.7,402.4L90.2,403.9L97.7,413.0L100.0,421.9L99.2,426.0L94.8,429.6L91.8,426.7L91.1,422.4L85.6,425.7L86.8,433.5L91.5,437.0L89.8,439.5L92.8,443.5L91.1,445.0L91.4,448.5L95.4,454.5L98.8,456.4L101.7,454.0L104.7,456.8L105.8,455.7L111.8,463.1L127.5,470.0L129.1,474.4L131.1,474.5L131.3,471.8L133.2,470.9L133.6,466.6L144.5,468.0L145.7,473.4L151.8,475.6L156.0,480.8L163.0,483.1L168.2,490.7L173.2,487.9L176.5,488.6L178.3,496.3L182.3,499.3L188.2,502.5L192.5,500.4L193.6,501.4L192.3,506.8L200.0,508.6L201.9,506.3L206.4,515.3L208.3,515.0L207.7,511.8L209.4,510.3L210.0,514.0L212.9,515.4L215.4,511.5L217.5,511.5L225.8,517.1L233.8,517.3L235.3,514.9L239.9,516.1L248.3,511.3L250.2,512.2L252.2,516.5L250.5,523.8L253.7,528.8L256.9,525.6L255.5,523.7L257.8,517.4L266.5,508.8L279.2,513.1L281.0,512.0L286.1,516.3L290.6,512.4L293.1,513.4L295.4,515.6L295.0,522.4L302.6,525.3L303.3,535.7L311.9,533.8L319.2,535.2L330.4,532.4L337.7,521.6L347.4,518.5L353.8,514.7L355.5,510.7L362.4,507.8L364.9,509.7L369.5,509.1L382.5,518.5L387.1,515.8L386.5,508.9L389.2,507.1L390.0,503.0L399.0,510.7L401.6,506.1L403.0,511.3L408.1,509.1L406.7,494.9L409.3,494.1L410.4,498.0L412.3,497.4L412.1,490.9L414.5,489.8L412.6,481.0L413.8,476.1L412.0,459.9L406.4,451.6L407.0,448.8L409.1,450.5L410.9,448.1L403.4,439.2L403.7,435.8L400.3,429.4L386.6,425.1L387.7,429.7L385.7,430.3L385.8,434.5L376.6,435.7L377.4,442.3L372.5,440.5L371.3,437.5L368.1,437.9L369.1,441.9L367.6,443.7L364.8,439.5L362.3,442.1L357.3,440.8L354.9,436.8L356.2,432.9L354.2,433.1L353.0,429.8L350.5,430.6L352.7,428.3L347.8,427.9L343.1,422.9L335.5,427.6L328.9,424.8L325.7,426.8L321.3,423.2L318.6,423.9L317.8,421.7L305.6,422.0L304.8,419.2L300.9,420.1L294.2,414.7L284.2,415.0L276.3,411.6L270.0,405.9L268.9,401.1L264.0,396.3L267.7,390.9L265.5,384.4L267.7,381.5L266.5,379.4L263.2,379.9L263.4,375.8L261.1,373.5L261.9,370.9L266.1,368.5L265.1,367.3L266.7,361.4L262.7,361.3L260.4,358.2L265.3,356.7Z"/><path class="prov" d="M593.3,385.6L590.9,383.8L591.0,380.2L597.0,365.6L594.4,355.3L595.2,347.2L593.6,345.4L593.4,338.7L598.3,333.5L597.5,330.7L599.9,328.3L599.0,324.2L595.6,320.6L595.4,316.0L601.2,310.9L602.9,300.9L607.1,294.5L604.2,292.6L605.3,289.0L601.1,290.8L598.5,295.0L589.7,291.5L590.8,294.9L585.8,295.1L586.1,298.3L572.3,311.3L570.5,315.7L572.5,319.3L570.4,321.2L568.2,318.8L567.9,325.9L557.7,327.0L550.5,321.9L544.6,327.3L544.6,340.8L554.1,343.9L556.5,347.0L559.1,346.3L565.9,351.0L566.5,358.1L563.5,361.0L565.3,371.5L554.8,373.1L551.5,371.8L550.0,373.1L553.4,377.9L548.0,379.6L543.7,380.2L538.1,376.0L532.4,376.2L532.9,382.3L528.8,386.0L535.2,390.1L534.2,392.5L532.2,391.6L533.1,394.3L530.3,399.0L533.0,405.4L523.4,404.7L521.1,409.3L519.2,409.2L523.3,412.7L522.5,416.7L515.8,419.1L517.4,422.4L524.5,419.2L525.7,422.0L530.5,424.0L535.5,421.7L540.7,422.3L541.0,425.5L543.9,428.2L546.6,425.7L546.9,427.9L550.5,428.3L555.2,433.2L563.0,430.7L575.9,441.5L580.7,441.3L581.3,433.9L579.3,430.2L581.5,424.4L587.6,425.4L590.6,423.7L589.0,419.9L584.0,418.9L584.0,415.3L578.4,413.7L579.6,412.0L592.7,413.5L595.9,411.7L598.5,414.7L603.6,410.2L603.2,405.4L596.6,399.4L597.5,394.1L594.3,392.5L595.3,390.7L593.3,385.6Z"/><path class="prov" d="M531.8,363.6L530.7,364.5L531.8,370.8L529.6,373.2L526.6,369.4L525.6,370.9L525.0,368.9L522.1,369.8L524.6,368.2L521.4,368.4L518.9,364.3L520.0,363.8L514.0,362.5L513.4,357.8L516.1,355.6L511.9,347.8L511.1,344.9L513.2,343.0L510.6,339.2L507.2,338.3L504.4,334.3L502.2,335.2L502.9,331.2L495.0,331.2L482.7,322.4L482.0,318.0L484.7,316.7L482.8,311.9L489.8,307.2L495.2,300.6L492.8,294.6L493.5,292.2L481.7,293.9L476.3,298.4L467.5,295.4L458.8,298.2L461.5,302.5L456.8,306.9L449.7,304.7L448.1,299.9L444.0,301.4L441.8,299.8L441.9,292.5L436.5,292.6L432.5,287.1L419.7,283.2L426.1,280.7L431.3,275.6L432.3,267.1L430.3,264.0L415.5,264.3L414.3,267.9L412.5,265.8L409.4,267.3L409.6,269.2L407.4,266.0L402.3,270.0L402.1,263.2L396.4,259.7L390.9,253.1L394.4,248.9L383.7,226.8L371.2,228.1L366.7,230.5L364.7,233.8L367.9,238.0L366.0,243.5L358.3,246.2L354.0,250.6L351.4,246.6L341.8,251.8L333.5,259.4L329.5,268.1L316.3,269.9L311.7,290.4L307.0,295.8L308.1,299.6L319.3,296.9L320.3,301.8L329.0,301.8L331.5,302.9L329.5,304.1L331.5,305.8L339.2,304.9L342.2,312.9L348.8,311.4L356.4,314.1L360.4,312.0L369.3,316.9L371.1,314.4L375.6,315.3L375.7,310.4L377.7,307.9L381.8,308.2L380.4,296.5L386.5,297.1L398.3,304.5L401.3,299.8L406.1,301.7L409.8,298.7L423.2,311.0L430.6,315.2L431.2,313.4L428.6,310.7L429.6,309.7L435.4,314.4L443.1,316.3L442.8,319.5L447.7,322.7L453.9,323.1L457.4,326.4L460.3,325.1L462.0,329.8L470.5,337.2L467.5,339.7L471.7,343.6L469.9,344.7L473.7,352.1L477.3,354.3L474.3,356.9L475.7,357.6L475.3,361.8L471.2,362.9L473.2,367.0L472.1,368.3L468.3,366.5L467.4,369.4L465.0,369.6L466.7,374.4L459.0,380.3L459.3,385.9L464.4,390.3L461.4,391.5L459.6,395.1L455.8,395.6L443.7,389.8L440.7,393.8L446.9,400.2L447.1,403.8L453.7,403.5L454.3,406.9L458.5,405.4L459.5,408.0L456.7,411.4L458.2,414.6L467.7,407.9L462.5,397.9L470.6,395.7L469.8,394.4L474.8,391.2L479.0,395.7L478.8,401.0L484.4,401.0L484.4,403.5L492.8,403.3L494.9,405.0L495.6,408.8L498.7,410.3L496.9,410.7L497.4,415.9L498.8,416.4L496.7,419.8L502.3,423.2L509.7,424.5L515.1,421.8L514.5,418.1L521.6,417.8L523.3,412.7L519.2,409.2L521.1,409.3L522.3,405.8L533.0,405.4L530.3,399.0L533.1,394.3L532.2,391.6L534.2,392.5L535.2,390.1L528.8,386.0L532.9,382.3L532.4,376.2L538.1,376.0L543.7,380.2L548.0,379.6L553.4,377.9L550.0,373.1L551.5,371.8L554.8,373.1L565.3,371.5L563.5,361.0L566.5,358.1L565.4,350.1L544.6,340.8L542.6,336.3L533.4,336.6L534.0,339.8L532.4,339.4L534.0,344.5L529.7,347.8L532.1,349.4L531.8,353.3L537.0,354.0L539.0,356.7L538.1,363.1L531.8,363.6Z"/><path class="prov" d="M473.5,351.4L469.9,344.7L471.7,343.6L467.5,339.7L470.5,337.2L469.8,335.7L462.0,329.8L460.3,325.1L457.4,326.4L453.9,323.1L447.7,322.7L442.8,319.5L443.1,316.3L435.4,314.4L429.6,309.7L428.6,310.7L431.2,313.4L430.6,315.2L423.2,311.0L409.8,298.7L406.1,301.7L401.3,299.8L398.3,304.5L386.5,297.1L380.4,296.5L381.8,308.2L377.7,307.9L375.7,310.4L375.6,315.3L371.1,314.4L369.3,316.9L360.4,312.0L356.4,314.1L348.8,311.4L342.2,312.9L339.2,304.9L331.5,305.8L329.5,304.1L331.5,302.9L329.0,301.8L320.3,301.8L319.3,296.9L271.9,310.1L272.0,313.1L274.3,315.1L278.3,313.5L278.1,324.9L286.9,329.9L290.2,335.9L290.5,338.9L283.4,340.7L281.1,345.7L286.3,348.2L287.7,356.2L283.3,358.2L269.9,353.1L268.9,357.2L260.4,358.2L262.7,361.3L266.7,361.4L265.1,367.3L266.1,368.5L261.9,370.9L261.1,373.5L263.4,375.8L263.2,379.9L266.5,379.4L267.7,381.5L265.5,384.4L267.7,390.9L264.0,396.3L275.6,411.2L284.2,415.0L294.2,414.7L300.9,420.1L304.8,419.2L305.6,422.0L317.8,421.7L318.6,423.9L321.3,423.2L325.7,426.8L328.9,424.8L335.5,427.6L343.1,422.9L347.8,427.9L352.7,428.3L350.5,430.6L353.0,429.8L354.2,433.1L356.2,432.9L354.9,436.8L357.3,440.8L362.3,442.1L364.8,439.5L368.4,443.8L368.1,437.9L371.3,437.5L372.5,440.5L377.4,442.3L376.6,435.7L385.8,434.5L385.7,430.3L387.7,429.7L386.2,425.5L392.6,425.8L387.7,422.3L386.5,418.6L389.3,416.8L388.7,413.4L392.9,408.7L387.5,404.9L386.9,400.3L390.9,398.8L391.5,394.8L393.8,393.2L403.2,395.6L403.3,399.8L407.2,404.1L408.9,411.2L415.8,415.9L417.0,419.0L424.1,421.8L426.6,415.7L430.5,419.8L430.0,423.0L431.9,424.2L432.7,421.6L434.9,421.3L438.8,425.8L439.5,422.9L446.9,423.2L448.2,420.0L446.4,418.4L446.4,412.3L449.2,411.5L450.5,413.6L452.2,412.2L454.5,414.7L456.8,406.3L454.3,406.9L452.4,403.0L447.1,403.8L446.9,400.2L440.7,393.8L441.6,391.1L447.5,390.7L456.1,395.7L459.6,395.1L461.4,391.5L464.4,390.3L459.3,385.9L459.0,380.3L466.7,374.4L465.0,369.6L467.4,369.4L468.3,366.5L472.1,368.3L473.2,367.0L471.2,362.9L475.3,361.8L475.7,357.6L474.3,356.9L477.3,354.3L473.5,351.4Z"/><path class="prov" d="M543.9,337.2L544.6,327.3L550.1,322.7L542.7,316.7L538.8,317.2L531.5,313.5L539.0,301.5L535.7,293.0L528.3,295.3L528.3,297.5L526.1,297.4L523.3,302.1L520.0,323.6L496.6,330.8L502.9,331.2L502.2,335.2L504.4,334.3L507.2,338.3L510.6,339.2L513.2,343.0L511.1,344.9L511.9,347.8L516.1,355.6L513.4,357.8L514.0,362.5L520.0,363.8L518.9,364.3L521.4,368.4L525.1,368.0L525.6,370.9L527.6,369.9L529.6,373.2L531.8,370.8L530.7,364.5L535.7,364.5L538.5,362.2L537.3,360.7L538.7,359.8L538.6,355.8L531.8,353.3L532.1,349.4L529.6,347.3L534.0,344.5L532.4,339.4L534.0,339.8L533.4,336.6L543.9,337.2Z"/><path class="prov" d="M371.2,228.1L370.9,224.8L363.2,217.4L357.6,203.3L354.4,202.9L355.8,197.7L349.2,198.6L344.8,196.9L325.5,184.7L283.8,180.4L280.6,172.8L286.2,164.3L284.1,158.7L287.0,153.9L286.6,150.8L278.8,141.3L275.9,132.8L272.0,131.3L270.9,128.2L266.1,129.1L263.0,125.2L255.2,126.2L248.2,122.4L246.4,118.1L237.7,114.8L239.5,112.0L234.0,108.9L236.7,107.0L235.3,103.2L229.2,105.1L220.4,104.0L218.0,106.7L218.7,111.8L215.6,115.5L203.0,117.8L199.8,122.2L198.9,125.1L201.6,139.7L199.1,144.2L194.9,144.0L189.8,148.0L186.5,145.1L173.5,145.9L159.2,141.2L147.1,172.1L151.5,175.8L151.8,180.1L141.6,179.6L139.5,176.7L125.4,181.6L112.9,183.1L109.3,185.8L111.1,188.1L113.8,187.1L117.5,191.3L117.4,201.0L123.1,213.3L122.0,216.4L123.9,219.4L117.1,222.2L120.7,224.9L115.3,226.2L113.7,230.0L115.8,237.2L113.4,241.5L109.9,241.4L107.6,244.3L100.4,245.9L89.7,252.5L82.0,254.2L81.4,257.2L76.8,258.6L75.9,261.2L61.7,261.1L56.2,272.0L52.9,274.3L52.1,272.5L43.0,275.5L43.4,271.8L41.3,268.2L35.6,272.3L29.3,270.9L28.5,272.4L30.3,274.4L27.0,274.3L21.5,279.2L16.2,279.3L13.4,284.2L15.1,288.7L13.8,291.0L8.0,292.9L13.3,300.2L11.1,303.1L12.7,307.9L16.1,309.6L18.2,306.6L22.6,307.2L29.6,310.3L28.6,316.5L31.8,324.2L30.0,326.2L34.0,332.2L30.3,334.6L24.0,334.5L23.8,337.7L29.3,338.0L30.1,340.3L32.3,338.8L38.3,340.0L39.0,344.5L41.8,343.5L45.6,345.6L48.6,354.1L46.8,357.1L49.2,358.0L50.2,361.9L56.5,360.0L59.8,365.2L66.6,367.8L81.6,368.3L79.6,373.4L83.1,380.1L82.7,383.3L93.6,390.4L108.0,388.0L111.6,377.2L116.9,373.8L115.4,372.1L118.0,369.2L126.4,371.8L128.6,370.0L137.9,373.3L143.3,371.6L143.4,369.1L150.3,364.0L158.2,364.9L160.7,370.1L177.2,370.9L191.3,363.3L194.8,362.6L200.2,365.2L207.2,361.5L209.3,355.9L228.0,350.3L231.3,351.8L245.6,349.1L250.3,352.8L252.8,351.4L266.1,357.0L268.9,357.2L270.5,353.1L283.3,358.2L287.7,356.2L286.3,348.2L281.6,347.1L281.5,342.5L290.5,338.9L290.2,335.9L286.9,329.9L278.1,324.9L278.3,313.5L274.3,315.1L271.6,310.5L308.2,300.1L307.0,295.8L311.7,290.4L316.3,269.9L329.5,268.1L333.5,259.4L341.8,251.8L351.4,246.6L354.0,250.6L358.3,246.2L366.0,243.5L367.9,238.0L364.7,233.8L371.2,228.1Z"/><path class="prov" d="M753.1,621.2L756.2,625.1L757.2,631.2L759.6,632.0L762.4,617.2L768.7,607.7L772.1,589.1L776.0,580.7L775.3,574.8L778.0,571.6L771.8,565.9L762.3,570.8L747.7,596.8L746.3,609.0L748.1,610.4L750.4,618.9L753.1,621.2ZM740.4,599.7L739.2,599.1L739.3,600.6L740.4,599.7Z"/><path class="prov visited" d="M651.3,620.0L649.5,621.7L651.2,623.0L648.4,626.1L651.9,623.4L655.0,625.9L655.3,622.3L657.1,622.8L656.0,620.5L654.3,621.5L656.2,620.0L654.9,619.2L651.3,620.0Z"/><path class="prov" d="M786.0,601.5L790.3,579.7L786.0,601.5ZM764.6,652.9L776.3,635.5L764.6,652.9ZM737.7,707.1L746.4,687.2L737.7,707.1ZM731.3,764.6L731.2,745.0L731.3,764.6ZM725.2,839.2L729.9,823.6L725.2,839.2ZM675.3,917.6L686.5,901.2L675.3,917.6ZM623.9,987.6L615.7,989.9L632.6,983.5L623.9,987.6ZM559.7,938.1L559.3,918.8L559.7,938.1ZM589.3,835.8L592.1,827.8L592.5,818.7L589.3,835.8ZM584.6,761.0L582.4,752.3L576.2,742.0L582.1,752.5L584.6,761.0Z"/></svg>
+<button class="marker" style="left:53.03%;top:66.57%" data-city="重庆" data-indices="0,2,3,6,8,9,10,13,14,15,17,18,19" aria-label="重庆，13 张照片"><span class="pin">♥</span><span class="marker-lab">重庆<small>×13</small></span></button>
+<button class="marker" style="left:65.35%;top:85.89%" data-city="香港" data-indices="11" aria-label="香港，1 张照片"><span class="pin">♥</span><span class="marker-lab">香港<small>×1</small></span></button>
+<button class="marker" style="left:49.54%;top:62.82%" data-city="德阳" data-indices="12" aria-label="德阳，1 张照片"><span class="pin">♥</span><span class="marker-lab">德阳<small>×1</small></span></button>
+<button class="marker" style="left:73.51%;top:75.87%" data-city="福州" data-indices="16" aria-label="福州，1 张照片"><span class="pin">♥</span><span class="marker-lab">福州<small>×1</small></span></button>
+ </div>
+ <p class="map-hint">点一点爱心 · 看我们在那里拍的照片</p>
+ <div class="map-panel" id="mapPanel"><div class="map-panel-in">
+  <h3 id="mapPanelTitle"></h3>
+  <div class="map-thumbs" id="mapThumbs"></div>
+ </div></div>
+</section>
+
+<section class="finale">
+ <div class="finale-head"><span class="en">A LETTER FOR YOU</span><h2>给你的一封信</h2><span class="rule"></span></div>
+ <div class="envelope" id="envelope" role="button" aria-label="点开信封">
+  <div class="flap"></div><div class="seal">♥</div><div class="tap">点开</div>
+ </div>
+ <div class="letter" id="letter"><div class="paper">
+  <!-- 信的内容可改：直接改下面几行文字即可（改字后需重跑 build_web.py 重新子集字体） -->
+  <h3>三周年快乐</h3>
+  <p>从二〇二四年的第一天到现在，一千零九十六天，谢谢你一直在。</p>
+  <p>照片一张一张划过去，才发现三年原来这么长，又这么短。长到够我们走过这么多地方，短到好像昨天才刚刚开始。</p>
+  <p>往后的每一年，我都想和你一起过。</p>
+  <p class="en">I have loved you for a thousand years.</p>
+ </div>
+ <figure class="final-photo">
+  <div class="ph"><img class="zoomable" data-idx="20" data-date="我们的第一张合照" data-place="故事从这里开始" id="finalPhoto" alt="我们的第一张合照"></div>
+  <figcaption>我们的第一张合照<small>故事从这里开始</small></figcaption>
+ </figure>
+ </div>
+</section>
+
+<footer><div class="footer-in">
+ <span class="latin">THREE YEARS</span><span class="cn">和你在一起的每一天 · 三周年快乐 ♥</span>
+</div></footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+ <div class="lb-count" id="lbCount"></div>
+ <button class="lb-btn lb-close" id="lbClose" aria-label="关闭">✕</button>
+ <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+ <img class="lb-img" id="lbImg" alt="合照大图">
+ <button class="lb-btn lb-next" id="lbNext" aria-label="下一张">›</button>
+ <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<button id="musicBtn" aria-label="播放音乐">♪</button>
+<audio id="bgm" loop preload="none" src="__ASSET_23__"></audio>
+
+<script>
+const FINAL_PHOTO = "__ASSET_24__";
+document.getElementById('finalPhoto').src = FINAL_PHOTO;
+const START = new Date('2024-01-01T00:00:00+08:00').getTime();
+const pad = n => String(n).padStart(2,'0');
+function tick(){
+  let diff = Math.max(0, Date.now() - START);
+  const d = Math.floor(diff/864e5); diff -= d*864e5;
+  const h = Math.floor(diff/36e5);  diff -= h*36e5;
+  const m = Math.floor(diff/6e4);   diff -= m*6e4;
+  const s = Math.floor(diff/1e3);
+  document.getElementById('d').textContent = d;
+  document.getElementById('h').textContent = pad(h);
+  document.getElementById('m').textContent = pad(m);
+  document.getElementById('s').textContent = pad(s);
+}
+tick(); setInterval(tick, 1000);
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: .1});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const env = document.getElementById('envelope');
+env.addEventListener('click', () => {
+  env.classList.add('open');
+  setTimeout(() => document.getElementById('letter').classList.add('show'), 650);
+}, {once:true});
+// 轻微漂浮花瓣/爱心（克制，数量少）
+(function(){
+  const box = document.getElementById('petals');
+  const glyphs = ['♥','✿','♥','·'];
+  for (let i=0;i<16;i++){
+    const el = document.createElement('span');
+    const dot = i % 4 === 3;
+    el.className = 'petal' + (dot ? ' dot' : '');
+    el.textContent = dot ? '' : glyphs[i % glyphs.length];
+    const size = dot ? (5+Math.random()*5) : (10+Math.random()*13);
+    el.style.left = (Math.random()*96) + 'vw';
+    el.style.fontSize = size + 'px';
+    if (dot){ el.style.width = size+'px'; el.style.height = size+'px'; }
+    el.style.opacity = .35 + Math.random()*.45;
+    el.style.setProperty('--sway', ((Math.random()*10)-5) + 'vw');
+    el.style.animationDuration = (16+Math.random()*16) + 's';
+    el.style.animationDelay = (-Math.random()*24) + 's';
+    box.appendChild(el);
+  }
+})();
+// ---------- 大图灯箱：点击照片打开，左右滑动/按钮切换 ----------
+const lbItems = Array.from(document.querySelectorAll('.zoomable'))
+  .sort((a,b) => (+a.dataset.idx) - (+b.dataset.idx));
+const lightbox = document.getElementById('lightbox'),
+      lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap'),
+      lbCount = document.getElementById('lbCount');
+let lbIdx = 0;
+function lbShow(i){
+  lbIdx = (i + lbItems.length) % lbItems.length;
+  const im = lbItems[lbIdx];
+  lbImg.src = im.src;
+  lbCap.innerHTML = im.dataset.date +
+    (im.dataset.place ? '<small>' + im.dataset.place + '</small>' : '');
+  lbCount.textContent = (lbIdx + 1) + ' / ' + lbItems.length;
+}
+function lbOpen(i){
+  lbShow(i);
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function lbClose(){
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+lbItems.forEach(im => im.addEventListener('click', () => lbOpen(+im.dataset.idx)));
+document.getElementById('lbClose').addEventListener('click', lbClose);
+document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); lbShow(lbIdx - 1); });
+document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); lbShow(lbIdx + 1); });
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lbClose(); });
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') lbClose();
+  if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+  if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+});
+let touchX = null;
+lightbox.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+lightbox.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 45) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+  touchX = null;
+}, {passive:true});
+// ---------- 足迹地图标记：点击弹出该地照片 ----------
+const mapPanel = document.getElementById('mapPanel'),
+      mapTitle = document.getElementById('mapPanelTitle'),
+      mapThumbs = document.getElementById('mapThumbs');
+document.querySelectorAll('.marker').forEach(mk => {
+  mk.addEventListener('click', () => {
+    document.querySelectorAll('.marker').forEach(m => m.classList.remove('active'));
+    mk.classList.add('active');
+    const idxs = mk.dataset.indices.split(',').map(Number);
+    mapTitle.innerHTML = mk.dataset.city +
+      '<small>我们在这里拍了 ' + idxs.length + ' 张</small>';
+    mapThumbs.innerHTML = '';
+    idxs.forEach(i => {
+      const src = lbItems[i];
+      const b = document.createElement('button');
+      b.innerHTML = '<img alt="合照 ' + src.dataset.date + '"><span>' + src.dataset.date + '</span>';
+      b.querySelector('img').src = src.src;
+      b.addEventListener('click', () => lbOpen(i));
+      mapThumbs.appendChild(b);
+    });
+    mapPanel.classList.add('show');
+    setTimeout(() => mapPanel.scrollIntoView({behavior:'smooth', block:'nearest'}), 350);
+  });
+});
+const bgm = document.getElementById('bgm'), btn = document.getElementById('musicBtn');
+btn.addEventListener('click', () => {
+  if (bgm.paused) { bgm.play(); btn.classList.add('playing'); }
+  else { bgm.pause(); btn.classList.remove('playing'); }
+});
+</script>
+<script src="assets0.js"></script><script src="assets1.js"></script><script src="assets2.js"></script><script src="assets3.js"></script><script src="assets4.js"></script><script src="assets5.js"></script><script src="assets6.js"></script><script src="assets7a.js"></script><script src="assets7b.js"></script><script src="assets7c.js"></script><script src="assets7d.js"></script><script src="assets8.js"></script><script>
+(function(){var A=window.A||{};
+document.querySelectorAll('img').forEach(function(im){var m=(im.getAttribute('src')||'').match(/__ASSET_(\d+)__/);if(m&&A[m[1]])im.src=A[m[1]];});
+var au=document.querySelector('audio');if(au){var m=(au.getAttribute('src')||'').match(/__ASSET_(\d+)__/);if(m&&A[m[1]])au.src=A[m[1]];}
+// fonts: first 3 assets are woff2 in @font-face; inject real rules by replacing in style text
+document.querySelectorAll('style').forEach(function(st){if(st.textContent.indexOf('__ASSET_')>-1){var css=st.textContent;for(var k in A){css=css.split('__ASSET_'+k+'__').join(A[k]);}var n=document.createElement('style');n.textContent=css;document.head.appendChild(n);}});
+})();
+</script></body></html>
